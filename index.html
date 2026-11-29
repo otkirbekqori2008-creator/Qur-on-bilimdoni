@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c3268">
+    <title>Qur'on Bilimdoni</title>
+    <style>
+        :root {
+            --green: #0c3268;
+            --green-light: #1261ad;
+            --gold: #846d42;
+            --paper: #edf4fd;
+            --white: #fff;
+            --text: #18345e;
+            --muted: #667992;
+            --border: #d8e3f1;
+            --success: #2b7950;
+            --error: #b94a48;
+        }
+        body.dark {
+            --green: #e4eee7;
+            --green-light: #9dc8ad;
+            --paper: #101923;
+            --white: #172534;
+            --text: #e5ece7;
+            --muted: #a9b6ae;
+            --border: #34473d;
+            --success: #77c899;
+            --error: #ee9185;
+        }
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(48,120,190,.11), transparent 22rem),
+                var(--paper);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        button { font: inherit; }
+        button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+        .site-nav {
+            position: absolute;
+            z-index: 10;
+            top: 52px;
+            left: 0;
+            width: 100%;
+        }
+        .nav-inner {
+            width: min(100% - 40px, 1320px);
+            min-height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0 auto;
+            padding: 8px 18px;
+            border: 1px solid rgba(255,255,255,.82);
+            border-radius: 17px;
+            background: rgba(255,255,255,.84);
+            box-shadow: 0 8px 26px rgba(16,54,102,.12);
+            backdrop-filter: blur(14px);
+        }
+        .nav-brand { display:flex; align-items:center; gap:9px; color:var(--green); font-weight:900; white-space:nowrap; }
+        .nav-brand svg { width:42px; height:38px; flex:none; }
+        .nav-controls { display: flex; align-items: center; justify-content: flex-end; gap: 5px; flex-wrap: wrap; }
+        .nav-button, .nav-select {
+            min-height: 36px;
+            padding: 0 9px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            color: #173c70;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .nav-button:hover { border-color: #b8cce4; background:#edf5ff; }
+        .nav-controls [data-target="examSection"] { color:#fff; background:#15549b; }
+        .nav-select { color:#fff; background:#15549b; border-radius:20px; }
+        .nav-select option { color:#173c70; background:#fff; }
+        .page-section { scroll-margin-top: 82px; margin: 24px auto; }
+        .section-card { padding: 28px; }
+        .section-card h2 { margin-bottom: 8px; }
+        .section-copy { margin: 0 0 22px; color: var(--muted); line-height: 1.6; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .field { display: grid; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 700; }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--text);
+            background: var(--white);
+            font: inherit;
+        }
+        .field textarea { min-height: 76px; resize: vertical; }
+        .field.full { grid-column: 1 / -1; }
+        .action-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+        .status-message { min-height: 22px; margin: 14px 0 0; color: var(--muted); line-height: 1.5; }
+        .status-message.error { color: var(--error); }
+        .status-message.success { color: var(--success); }
+        .checkline { display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+        .checkline input { margin-top: 3px; }
+        .result-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+        .result-item { display: flex; justify-content: space-between; gap: 14px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; }
+        .policy-block { padding: 14px 0; border-top: 1px solid var(--border); }
+        .policy-block h3 { margin: 0 0 7px; color: var(--green-light); font-size: 16px; }
+        .policy-block p { margin: 0; color: var(--muted); line-height: 1.65; }
+        .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+        .contact-links a { color: var(--green-light); font-weight: 700; }
+        .admin-only[hidden], [hidden] { display: none !important; }
+        .hero-header {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: none;
+            min-height: 365px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 105px 24px 78px;
+            background:
+                radial-gradient(ellipse at 18% 82%, rgba(255,255,255,.94) 0 10%, transparent 36%),
+                radial-gradient(ellipse at 84% 78%, rgba(255,255,255,.88) 0 12%, transparent 38%),
+                linear-gradient(180deg,#c9e2ff 0%,#eef6ff 72%,#c6def8 100%);
+        }
+        .hero-header::before {
+            content:"";
+            position:absolute;
+            inset:auto 0 0;
+            height:88px;
+            opacity:.62;
+            background:
+                radial-gradient(ellipse at 15% 100%,#fff 0 16%,transparent 16.5%),
+                radial-gradient(ellipse at 35% 100%,#fff 0 13%,transparent 13.5%),
+                radial-gradient(ellipse at 68% 100%,#fff 0 17%,transparent 17.5%),
+                radial-gradient(ellipse at 88% 100%,#fff 0 13%,transparent 13.5%),
+                linear-gradient(0deg,#fff 0 25%,transparent 25%);
+            pointer-events:none;
+        }
+        .hero-header > * { position:relative; z-index:1; }
+        .hero-header .brand { color:#2766a9; letter-spacing:.16em; }
+        .hero-header h1 { color:#0d3268; font-size:clamp(38px,6vw,62px); font-weight:700; text-shadow:0 2px 0 rgba(255,255,255,.8); }
+        .hero-header .subtitle { max-width:650px; color:#173d70; font-family:Georgia,"Times New Roman",serif; font-size:clamp(16px,2.4vw,23px); font-style:italic; font-weight:700; }
+        .hero-divider { width:min(440px,75%); height:1px; margin:15px auto 6px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+        .hero-verse-note { margin:7px 0 0; color:#31577f; font-size:13px; }
+        .hero-cta {
+            min-height:52px;
+            margin-top:21px;
+            padding:0 30px;
+            border:0;
+            border-radius:30px;
+            color:#fff;
+            background:linear-gradient(135deg,#e6a62f,#b8790e);
+            box-shadow:0 8px 18px rgba(136,91,16,.22);
+            font-size:15px;
+            font-weight:800;
+            cursor:pointer;
+        }
+        .hero-cta:hover { transform:translateY(-2px); }
+        .quick-links {
+            position:relative;
+            z-index:2;
+            width:min(100% - 40px,1320px);
+            display:grid;
+            grid-template-columns:repeat(5,minmax(0,1fr));
+            gap:12px;
+            margin:-36px auto 0;
+        }
+        .quick-card {
+            min-height:78px;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:14px 16px;
+            border:1px solid rgba(194,210,231,.9);
+            border-radius:13px;
+            color:var(--green);
+            background:rgba(255,255,255,.96);
+            box-shadow:0 5px 16px rgba(15,54,99,.09);
+            text-decoration:none;
+            cursor:pointer;
+        }
+        .quick-card:hover { transform:translateY(-2px); border-color:#9bbce2; }
+        .quick-icon { font-size:27px; }
+        .quick-card strong { display:block; font-size:14px; }
+        .quick-card small { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+        .dashboard-card { min-width:0; padding:0; }
+        #examSection,#settingsSection { margin:0; }
+        .dashboard-title {
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin:0;
+            padding:13px 17px;
+            border-radius:13px 13px 0 0;
+            color:#fff;
+            background:linear-gradient(100deg,#123b70,#236cb0);
+            font-size:18px;
+            font-family:"Segoe UI",Arial,sans-serif;
+            font-weight:800;
+        }
+        .dashboard-content { padding:17px; }
+        .dashboard-content .form-grid { grid-template-columns:1fr; gap:9px; }
+        .dashboard-content .field { font-size:12px; }
+        .dashboard-content .field input, .dashboard-content .field select { min-height:38px; padding:7px 10px; }
+        .dashboard-content .section-copy { margin-bottom:13px; font-size:12px; }
+        .range-columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-items:end; }
+        .range-columns .primary { width:100%; min-height:42px; padding:0 12px; font-size:13px; }
+        .info-strip { margin-top:13px; padding:9px 11px; border-radius:7px; color:#154779; background:#e9f2ff; font-size:12px; }
+        .dark .site-nav .nav-inner { border-color:#45617e; background:rgba(22,39,58,.94); }
+        .dark .nav-button,.dark .nav-select { color:#e4edf7; }
+        .dark .nav-button:hover { background:#29415c; }
+        .dark .hero-header { background:linear-gradient(180deg,#1d3550,#233d5b 75%,#182b42); }
+        .dark .hero-header h1,.dark .hero-header .subtitle,.dark .hero-header .brand,.dark .hero-verse-note { color:#f0f5fb; }
+        .dark .hero-header::before { opacity:.1; }
+        .dark .quick-card { border-color:#344b63; color:#e7eef6; background:#192b40; }
+        .dark .info-strip { color:#d5e9ff; background:#213c5c; }
+        .dark .answer { color: var(--text); background: #192822; }
+        .dark .answer:hover:not(:disabled), .dark .answer.selected { background: #263d32; }
+        .dark .answer.correct { background: #203b2c; }
+        .dark .answer.wrong { background: #422b29; }
+        .dark .letter { background: #304139; }
+        .dark .seal { background: #2b3026; }
+        .dark .track { background: #2b3931; }
+        .verse-banner {
+            padding: 5px 14px 6px;
+            color: #fff;
+            text-align: center;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,.025) 25%, transparent 25%) 0 0/24px 24px,
+                var(--green);
+            border-bottom: 3px solid var(--gold);
+        }
+        .verse {
+            margin: 0;
+            color: #fff4dc;
+            font-family: "Traditional Arabic", "Noto Naskh Arabic", serif;
+            font-size: clamp(19px, 2.7vw, 24px);
+            line-height: 1.2;
+        }
+        .verse-ref {
+            margin: 1px 0 0;
+            color: #e6d3ac;
+            font-family: "Traditional Arabic", "Noto Naskh Arabic", serif;
+            font-size: 11px;
+        }
+        header {
+            width: min(100% - 32px, 860px);
+            margin: 0 auto;
+            padding: 28px 0 16px;
+            text-align: center;
+        }
+        .brand {
+            margin: 0 0 8px;
+            color: var(--green-light);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+        h1 {
+            margin: 0;
+            color: var(--green);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(34px, 6vw, 50px);
+            font-weight: 500;
+        }
+        .subtitle {
+            max-width: 560px;
+            margin: 12px auto 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        main {
+            width: min(100% - 40px, 1320px);
+            margin: 0 auto;
+            display:grid;
+            grid-template-columns:minmax(210px,260px) minmax(420px,1fr) minmax(230px,270px);
+            align-items:start;
+            gap:16px;
+            padding: 22px 0 48px;
+        }
+        .card {
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--white);
+            box-shadow: 0 16px 48px rgba(21,58,49,.09);
+        }
+        main > .card { max-width: none; margin: 0; }
+        #resultsSection { grid-column:1; grid-row:1; }
+        #examSection { grid-column:2; grid-row:1; }
+        #settingsSection { grid-column:3; grid-row:1; }
+        .mini-test-card, main > .page-section { grid-column:1 / -1; }
+        .mini-test-card { grid-row:2; }
+        .welcome, .result { padding: 40px 30px; text-align: center; }
+        .seal {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 17px;
+            border: 1px solid rgba(211,170,98,.55);
+            border-radius: 50%;
+            color: var(--gold);
+            background: #f7f3e8;
+            font-size: 25px;
+        }
+        h2 {
+            margin: 0;
+            color: var(--green);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 27px;
+            font-weight: 500;
+        }
+        .welcome p, .result p {
+            max-width: 460px;
+            margin: 12px auto 22px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+        .primary {
+            min-height: 48px;
+            padding: 0 24px;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            background: var(--green-light);
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .18s, transform .18s;
+        }
+        .primary:hover:not(:disabled) { transform: translateY(-1px); background: var(--green); }
+        .primary:disabled { opacity: .48; cursor: not-allowed; }
+        .quiz { display: none; padding: 30px; }
+        .quiz.active { display: block; }
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 11px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .track { height: 6px; overflow: hidden; border-radius: 10px; background: #edf0ec; }
+        .bar { width: 0; height: 100%; background: var(--gold); transition: width .25s ease; }
+        .question {
+            margin: 26px 0 18px;
+            color: var(--green);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(22px, 4vw, 28px);
+            line-height: 1.4;
+        }
+        .answers { display: grid; gap: 10px; }
+        .answer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 53px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            background: #fff;
+            text-align: left;
+            cursor: pointer;
+        }
+        .answer:hover:not(:disabled), .answer.selected { border-color: var(--green-light); background: #f1f6f1; }
+        .answer.correct { border-color: var(--success); background: #edf7f0; }
+        .answer.wrong { border-color: var(--error); background: #fff1ef; }
+        .answer:disabled { cursor: default; }
+        .letter {
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--muted);
+            background: #eef0ec;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .answer.selected .letter { color: white; background: var(--green-light); }
+        .answer.correct .letter { color: white; background: var(--success); }
+        .answer.wrong .letter { color: white; background: var(--error); }
+        .feedback { min-height: 24px; margin: 13px 0 0; font-size: 14px; line-height: 1.5; }
+        .feedback.good { color: var(--success); }
+        .feedback.bad { color: var(--error); }
+        .quiz-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .hint { color: var(--muted); font-size: 12px; }
+        .result { display: none; }
+        .result.active { display: block; }
+        .score {
+            margin: 12px 0;
+            color: var(--green-light);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 56px;
+        }
+        .result .summary { margin: 0 auto 22px; }
+        footer { padding: 24px 16px; color:#dbe9f8; background:#082c5a; font-size:12px; text-align:center; }
+        footer a { color:#fff; }
+        @media (max-width: 1000px) {
+            main { grid-template-columns:minmax(180px,240px) minmax(0,1fr); }
+            #resultsSection { grid-column:1; grid-row:1; }
+            #examSection { grid-column:2; grid-row:1; }
+            #settingsSection { grid-column:1 / -1; grid-row:auto; }
+            .quick-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
+            .site-nav { position:relative; top:auto; padding:8px 0; background:#e9f2fd; }
+            .nav-inner { flex-wrap:wrap; }
+        }
+        @media (max-width: 650px) {
+            main { grid-template-columns:1fr; }
+            #resultsSection,#examSection,#settingsSection { grid-column:1; grid-row:auto; }
+            .quick-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .range-columns { grid-template-columns:1fr; }
+            .site-nav { position:relative; }
+        }
+        @media (max-width: 520px) {
+            .nav-inner { align-items: flex-start; flex-direction: column; padding: 12px; }
+            .nav-controls { justify-content: flex-start; }
+            .nav-button, .nav-select { min-height: 36px; padding: 0 9px; font-size: 12px; }
+            .verse-banner { padding: 7px 12px; }
+            .verse { font-size: 19px; }
+            .hero-header { min-height:340px; padding:28px 18px 58px; }
+            .subtitle { font-size: 14px; }
+            .quick-links { width:calc(100% - 28px); gap:8px; }
+            .quick-card { min-height:70px; padding:10px; gap:8px; }
+            .quick-icon { font-size:22px; }
+            .quick-card strong { font-size:12px; }
+            .quick-card small { font-size:10px; }
+            main { width:calc(100% - 28px); padding-top:16px; }
+            .welcome, .result { padding: 32px 20px; }
+            .quiz { padding: 23px 18px; }
+            .quiz-bottom { align-items: stretch; flex-direction: column; }
+            .quiz-bottom .primary { width: 100%; }
+            .section-card { padding: 22px 18px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .result-item { flex-direction: column; }
+        }
+        .verse-banner { display:none; }
+        .site-nav { position:absolute; top:7px; left:0; z-index:20; }
+        .nav-inner { width:min(100% - 40px,1320px); min-height:60px; padding:7px 18px; }
+        .nav-controls { flex-wrap:nowrap; gap:7px; }
+        .nav-button { min-height:38px; padding:0 12px; border-radius:20px; font-size:13px; white-space:nowrap; }
+        .nav-controls > .nav-button[data-open-view="home"] { color:#fff; background:#0d4c93; }
+        .nav-select { min-width:106px; min-height:38px; padding:0 13px; }
+        .nav-menu { position:relative; }
+        .nav-menu > summary { display:flex; align-items:center; list-style:none; }
+        .nav-menu > summary::-webkit-details-marker { display:none; }
+        .nav-menu > summary::before { content:"⚙"; margin-right:5px; }
+        .nav-menu > summary::after { content:"⌄"; margin-left:6px; }
+        .nav-menu-panel { position:absolute; top:calc(100% + 8px); right:0; z-index:30; min-width:205px; display:grid; gap:4px; padding:8px; border:1px solid var(--border); border-radius:12px; background:var(--white); box-shadow:0 12px 30px rgba(13,50,94,.2); }
+        .nav-menu-panel .nav-button { justify-content:flex-start; border-radius:7px; color:var(--text); text-align:left; }
+        .hero-header { min-height:315px; padding:100px 24px 48px; background:
+            radial-gradient(ellipse at 9% 85%,rgba(255,255,255,.92) 0 7%,transparent 25%),
+            radial-gradient(ellipse at 91% 83%,rgba(255,255,255,.9) 0 9%,transparent 28%),
+            linear-gradient(180deg,#8ec8ff 0%,#dceeff 65%,#f3f8ff 100%); }
+        .hero-header::before { height:105px; opacity:.72; }
+        .hero-header .brand { display:none; }
+        .hero-header .hero-scene { position:absolute; z-index:0; inset:0; width:100%; height:100%; opacity:.72; }
+        .hero-verse-label { margin:0 0 -12px; padding:6px 26px; border:2px solid #d99a25; border-radius:22px; color:#fff; background:#0e447e; font-family:Georgia,"Times New Roman",serif; font-size:17px; font-weight:800; }
+        .hero-header h1 { width:min(650px,92vw); margin:0; padding:20px 30px 16px; border:5px double #d79a2b; border-radius:24px; color:#142f57; background:linear-gradient(180deg,#fffdf7,#fff8e9); font-family:"Traditional Arabic","Noto Naskh Arabic",serif; font-size:clamp(28px,4vw,43px); line-height:1.55; box-shadow:0 9px 22px rgba(15,54,99,.13); }
+        .hero-divider { display:none; }
+        .hero-header .subtitle { margin:9px auto 0; color:#193967; font-size:14px; }
+        .hero-cta { display:none; }
+        .quick-links { width:min(100% - 40px,1320px); gap:12px; margin:14px auto 0; }
+        .quick-card { min-height:72px; border-radius:13px; text-align:left; font:inherit; }
+        .quick-arrow { margin-left:auto; width:24px; height:24px; display:grid; place-items:center; border-radius:50%; color:#fff; background:#15549b; font-size:20px; }
+        main { width:min(100% - 40px,1320px); grid-template-columns:minmax(220px,250px) minmax(420px,1fr) minmax(220px,250px); gap:13px; padding:9px 0 0; }
+        #homeQuranSidebar { grid-column:1; grid-row:1; overflow:hidden; }
+        #resultsSection { grid-column:1; grid-row:1; }
+        #examSection { grid-column:2; grid-row:1; }
+        #settingsSection { grid-column:3; grid-row:1; }
+        .quran-side-links { display:grid; padding:5px 15px 12px; }
+        .quran-side-links button { min-height:43px; display:flex; align-items:center; gap:9px; border:0; border-bottom:1px solid var(--border); color:var(--text); background:transparent; text-align:left; font-size:13px; font-weight:700; cursor:pointer; }
+        .quran-side-links button span { margin-left:auto; color:#aabed8; font-size:20px; }
+        .quran-side-links button:first-child { color:#a76b08; }
+        .dashboard-title { border-radius:11px 11px 0 0; }
+        #examSection, #settingsSection, #homeQuranSidebar { border-radius:14px; }
+        #settingsSection .dashboard-content { padding:13px; }
+        #settingsSection .form-grid { gap:8px; }
+        #settingsSection .field { font-size:11px; }
+        #settingsSection .field input, #settingsSection .field select { min-height:34px; }
+        body[data-view="home"] #examQuestionCountField,
+        body[data-view="home"] #examTypeRow,
+        body[data-view="home"] #settingQuestionCountField,
+        body[data-view="home"] #settingTimeField,
+        body[data-view="home"] #settingShuffleField { display:none !important; }
+        body[data-view="home"] #examOptionsRow { display:block; margin-top:8px !important; }
+        body[data-view="home"] #examOptionsRow .primary { display:block; width:min(270px,100%); min-height:36px; margin:0 auto; border-radius:24px; }
+        body[data-view="home"] #examSection .section-copy { display:none; }
+        body[data-view="home"] #examSection .dashboard-content { padding:11px; }
+        body[data-view="home"] #examSection .range-columns { gap:7px; }
+        body[data-view="home"] #examSection .field { font-size:11px; }
+        body[data-view="home"] #examSection .field input,
+        body[data-view="home"] #examSection .field select { min-height:32px; padding:5px 8px; }
+        body[data-view="home"] #examSetupStatus { min-height:0; margin:0; }
+        body[data-view="home"] #examSection .action-row { margin-top:5px; }
+        body[data-view="home"] #examSection .info-strip { margin-top:8px; padding:7px 9px; font-size:11px; }
+        body[data-view="home"] #settingsSection .section-copy { display:none; }
+        body[data-view="home"] #settingsSection .dashboard-content { padding:9px; }
+        body[data-view="home"] #settingsSection .field { min-height:30px; display:flex; align-items:center; justify-content:space-between; gap:7px; }
+        body[data-view="home"] #settingsSection .field select { width:112px; min-height:30px; padding:4px 7px; }
+        body[data-view="home"] #settingsSection .checkline { min-height:30px; align-items:center; border-bottom:1px solid var(--border); }
+        body[data-view="home"] #settingsSection .action-row { margin-top:3px; }
+        body[data-view="home"] #settingsSection #settingsStatus { min-height:0; margin:0; }
+        body[data-view="home"] #settingsSection .action-row .primary { min-height:29px; padding:0 10px; font-size:10px; }
+        body[data-view="home"] #settingsSection #themeButton { display:none; }
+        body[data-view="home"] .quran-side-links button { min-height:38px; }
+        body[data-view="home"] #resultsSection,
+        body[data-view="home"] #miniTestSection,
+        body[data-view="home"] #accountSection,
+        body[data-view="home"] #authorSection,
+        body[data-view="home"] #adminSection,
+        body[data-view="home"] #contactSection,
+        body[data-view="home"] #policySection { display:none !important; }
+        body[data-view="home"] #homeQuranSidebar { display:block !important; }
+        body:not([data-view="home"]) .hero-header,
+        body:not([data-view="home"]) .quick-links,
+        body:not([data-view="home"]) footer { display:none !important; }
+        body:not([data-view="home"]) #quranVerse { display:none; }
+        body:not([data-view="home"]) .site-nav { position:sticky; top:0; padding:0; background:#e9f2fd; }
+        body:not([data-view="home"]) .site-nav .nav-inner { width:100%; min-height:54px; border:0; border-radius:0; box-shadow:0 2px 8px rgba(16,54,102,.09); }
+        .view-toolbar { position:sticky; top:0; z-index:15; min-height:58px; display:flex; align-items:center; gap:16px; padding:8px max(20px,calc((100vw - 1320px)/2)); border-bottom:1px solid var(--border); background:var(--white); box-shadow:0 3px 14px rgba(16,54,102,.08); }
+        .view-toolbar strong { color:var(--green); font-size:17px; }
+        .view-toolbar-spacer { flex:1; }
+        .back-button { min-height:38px; padding:0 15px; border:1px solid var(--border); border-radius:20px; color:var(--green); background:var(--white); font-weight:800; cursor:pointer; }
+        .reader-page { width:min(100%,1500px); min-height:calc(100vh - 58px); margin:0 auto; padding:14px 18px 24px; }
+        .reader-intro { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:8px 0 12px; }
+        .reader-intro h2 { margin:0; color:var(--green); font-size:23px; }
+        .reader-intro p { margin:5px 0 0; color:var(--muted); font-size:13px; }
+        .reader-tabs { display:flex; gap:8px; margin:4px 0 14px; padding-bottom:10px; border-bottom:1px solid var(--border); }
+        .reader-tabs button,.reader-tool-button { min-height:36px; padding:0 14px; border:1px solid var(--border); border-radius:8px; color:var(--text); background:var(--white); font-weight:700; cursor:pointer; }
+        .reader-tabs button[aria-pressed="true"],.reader-tool-button.primary-tab { color:#fff; border-color:#174c89; background:#174c89; }
+        .reader-layout { display:grid; grid-template-columns:235px minmax(0,1fr) 235px; align-items:start; gap:14px; }
+        .reader-panel { overflow:hidden; border:1px solid #d6e2f1; border-radius:13px; background:var(--white); box-shadow:0 5px 16px rgba(16,54,102,.1); }
+        .reader-panel h3 { margin:0; padding:11px 14px; color:white; background:linear-gradient(100deg,#123b70,#236cb0); font-size:15px; }
+        .reader-panel-body { display:grid; gap:12px; padding:13px; }
+        .reader-field { display:grid; gap:6px; color:var(--text); font-size:12px; font-weight:700; }
+        .reader-field select,.reader-field input[type="number"],.reader-field input[type="range"] { width:100%; min-height:38px; padding:6px 9px; border:1px solid var(--border); border-radius:7px; color:var(--text); background:var(--white); font:inherit; }
+        .reader-field input[type="range"] { min-height:24px; padding:0; accent-color:#15549b; }
+        .reader-range { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .reader-update { width:100%; min-height:38px; border:0; border-radius:8px; color:#fff; background:linear-gradient(100deg,#dfa42f,#b8790e); font-weight:800; cursor:pointer; }
+        .reader-spread-wrap { min-width:0; }
+        .reader-spread { min-height:560px; display:grid; grid-template-columns:1fr 1fr; direction:rtl; overflow:hidden; border:5px solid #c99430; border-radius:15px; background:#f7f0dd; box-shadow:0 8px 25px rgba(12,50,104,.2); }
+        .mushaf-leaf { min-width:0; min-height:550px; position:relative; display:flex; flex-direction:column; padding:35px 24px 42px; border:8px double #53764d; background:radial-gradient(ellipse at center,#fffdf5,#f8f1db); color:#1e271d; }
+        .mushaf-page-image { width:100%; height:100%; min-height:510px; flex:1; object-fit:contain; background:#fff; }
+        .mushaf-leaf.image-mode { padding:0; border:0; background:#fff; }
+        .mushaf-leaf.image-mode h4 { position:absolute; z-index:1; top:5px; right:6px; left:6px; margin:0; padding:3px; border:0; color:#4b5c3c; background:rgba(255,255,255,.8); font-size:12px; }
+        .mushaf-leaf + .mushaf-leaf { border-right:2px solid #d0bd8a; }
+        .mushaf-leaf::before { content:"۞"; position:absolute; top:7px; right:0; left:0; color:#68865b; text-align:center; font-size:14px; }
+        .mushaf-leaf h4 { margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid #c7b98d; color:#536c43; text-align:center; font-family:Georgia,"Times New Roman",serif; font-size:16px; }
+        .mushaf-text { flex:1; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:5px 8px; color:#182217; font-family:"Traditional Arabic","Noto Naskh Arabic",serif; font-size:var(--reader-font-size,clamp(20px,2vw,29px)); line-height:1.9; text-align:center; }
+        .mushaf-ayah { padding:0 2px; border:0; color:inherit; background:transparent; font:inherit; cursor:pointer; }
+        .mushaf-ayah:hover,.mushaf-ayah[aria-pressed="true"] { border-radius:5px; background:#f5e6b9; }
+        .ayah-number { display:inline-grid; width:1.5em; height:1.5em; place-items:center; margin:0 2px; border:1px solid #87986d; border-radius:50%; color:#445f3b; font-family:serif; font-size:.58em; vertical-align:middle; }
+        .leaf-empty { align-self:center; color:#8d896f; font-size:15px; }
+        .reader-page-controls { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0; }
+        .reader-mushaf-page-controls { direction:ltr; flex-direction:row-reverse; }
+        .reader-page-controls button { min-height:36px; padding:0 15px; border:1px solid #c5d5e8; border-radius:20px; color:white; background:#174c89; font-weight:700; cursor:pointer; }
+        .reader-page-controls button:disabled { opacity:.45; cursor:not-allowed; }
+        .reader-page-label { color:var(--text); font-weight:800; }
+        .reader-choice-group { margin:0; padding:10px; border:1px solid var(--border); border-radius:8px; }
+        .reader-choice-group legend,.reader-choice-title { padding:0 4px; color:var(--text); font-size:12px; font-weight:800; }
+        .reader-choice-options { display:grid; gap:6px; }
+        .reader-choice-option { display:flex; align-items:center; gap:8px; padding:7px 8px; border:1px solid #dce5ef; border-radius:7px; color:var(--text); background:#f8fbff; font-size:12px; cursor:pointer; }
+        .reader-choice-option input { accent-color:#15549b; }
+        .reader-mushaf-options { display:grid; gap:7px; max-height:225px; overflow:auto; }
+        .reader-mushaf-choice { display:grid; grid-template-columns:48px minmax(0,1fr) auto; align-items:center; gap:8px; min-height:65px; padding:6px; border:1px solid #dce5ef; border-radius:8px; color:var(--text); background:#fff; text-align:left; cursor:pointer; }
+        .reader-mushaf-choice[aria-pressed="true"] { border-color:#28794b; box-shadow:0 0 0 2px rgba(40,121,75,.14); background:#f2fbf4; }
+        .reader-mushaf-choice img { width:46px; height:58px; object-fit:contain; border:1px solid #e6e1d3; background:#fff; }
+        .reader-mushaf-choice strong,.reader-mushaf-choice small { display:block; }
+        .reader-mushaf-choice strong { font-size:11px; }
+        .reader-mushaf-choice small { margin-top:3px; color:var(--muted); font-size:10px; }
+        .reader-mushaf-choice .mushaf-choice-mark { color:#248348; font-size:16px; }
+        .reader-mushaf-empty { margin:4px 0; color:var(--muted); font-size:12px; line-height:1.6; }
+        .reader-reading-panel { margin-top:10px; padding:16px; border:1px solid var(--border); border-radius:11px; background:var(--white); }
+        .reader-reading-panel h3 { margin:0 0 10px; color:var(--green); }
+        .reader-reading-panel[hidden] { display:none !important; }
+        .reader-reading-text { margin:0; color:var(--text); line-height:1.9; }
+        .reader-reading-text[lang="ar"] { font-family:"Traditional Arabic","Noto Naskh Arabic",serif; font-size:22px; text-align:right; }
+        .reader-status { min-height:20px; margin:8px 0; color:var(--muted); font-size:12px; }
+        .reader-status.error { color:var(--error); }
+        .reader-audio-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .reader-audio-controls button { min-width:40px; min-height:38px; border:1px solid var(--border); border-radius:8px; color:var(--text); background:var(--white); cursor:pointer; }
+        .reader-audio-controls audio { width:100%; height:34px; }
+        .reader-memory { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; }
+        .reader-memory input { accent-color:#15549b; }
+        .reader-edition-manager { display:grid; gap:10px; margin:12px 0 16px; padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--white); }
+        #editionSearch { min-height:38px; padding:7px 10px; border:1px solid var(--border); border-radius:7px; color:var(--text); background:var(--white); font:inherit; }
+        .reader-edition-manager select[multiple] { min-height:150px; }
+        .reader-downloaded-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:7px; max-height:190px; overflow:auto; }
+        .downloaded-edition { display:flex; align-items:center; gap:7px; min-width:0; padding:7px; border:1px solid var(--border); border-radius:7px; font-size:12px; }
+        .downloaded-edition label { flex:1; display:flex; align-items:center; gap:7px; min-width:0; cursor:pointer; }
+        .downloaded-edition span { overflow:hidden; text-overflow:ellipsis; }
+        .downloaded-edition button { border:0; color:var(--error); background:transparent; cursor:pointer; }
+        .translation-ayah { margin:12px 0; padding:15px; border:1px solid var(--border); border-radius:10px; background:var(--white); }
+        .translation-ayah h4 { margin:0 0 8px; color:var(--green-light); }
+        .translation-ayah-arabic { margin:0 0 10px; color:#1e271d; font-family:"Traditional Arabic","Noto Naskh Arabic",serif; font-size:25px; line-height:1.9; text-align:right; }
+        .translation-edition-text { margin:8px 0; padding:9px 11px; border-left:3px solid var(--gold); color:var(--text); line-height:1.8; }
+        .translation-edition-text[dir="rtl"] { border-right:3px solid var(--gold); border-left:0; text-align:right; }
+        .translation-edition-label { display:block; margin-bottom:3px; color:var(--muted); font-size:11px; font-weight:700; }
+        #translationAyahList { font-family:var(--translation-font-family,Georgia,"Times New Roman",serif); font-size:var(--translation-font-size,16px); }
+        #translationReaderView[hidden],#mushafReaderView[hidden] { display:none !important; }
+        body[data-view="quran"] .reader-page { display:block; }
+        body[data-view="quran"] .view-toolbar { display:flex; }
+        body[data-view="quran"] main { display:none; }
+        .source-list { display:grid; gap:9px; padding-left:20px; }
+        .source-list a { color:var(--green-light); font-weight:700; overflow-wrap:anywhere; }
+        footer.site-footer { min-height:96px; padding:9px 20px 7px; border-top:3px solid var(--gold); background:linear-gradient(100deg,#06295a,#0d4f92 50%,#06295a); }
+        .footer-main { width:min(100% - 24px,1320px); min-height:54px; display:flex; align-items:center; justify-content:space-between; gap:18px; margin:0 auto; }
+        .footer-brand { display:flex; align-items:center; gap:8px; color:#fff; font-family:Georgia,"Times New Roman",serif; font-size:16px; line-height:1.05; white-space:nowrap; }
+        .footer-brand svg { width:48px; height:42px; flex:none; }
+        .footer-brand small { display:block; margin-top:5px; color:#efbd50; font-size:10px; font-style:italic; }
+        .footer-links { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; }
+        .footer-links button { min-height:28px; padding:0 12px; border:0; border-right:1px solid rgba(255,255,255,.55); color:#fff; background:transparent; font-size:12px; cursor:pointer; }
+        .footer-links button:last-child { border-right:0; }
+        .footer-social { display:flex; gap:7px; }
+        .footer-social a { width:30px; height:30px; display:grid; place-items:center; border-radius:50%; color:#fff; background:#0879ce; font-weight:800; text-decoration:none; }
+        .footer-social a:nth-child(2) { background:#11a8d1; }
+        .footer-social a:nth-child(3) { background:#2465bd; }
+        .footer-bottom { width:min(100% - 24px,1320px); margin:4px auto 0; padding-top:5px; border-top:1px solid rgba(224,174,64,.55); color:#dce8f6; font-size:10px; text-align:center; }
+        body[data-view="quran"] main { display:none; }
+        body[data-view="quran"] .reader-page { display:block; }
+        body:not([data-view="quran"]) .reader-page { display:none !important; }
+        body:not([data-view="home"]) main { width:min(100% - 36px,1050px); display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:16px; padding:20px 0 40px; }
+        body:not([data-view="home"]) main > * { grid-column:1 !important; grid-row:auto !important; width:100%; }
+        body:not([data-view="home"]) main > [hidden] { display:none !important; }
+        body:not([data-view="home"]) #miniTestSection { grid-column:1; }
+        body[data-view="exam"] #examSection .dashboard-title { display:none; }
+        body[data-view="exam"] #examSection { overflow:visible; }
+        body[data-view="exam"] #examSection .dashboard-content { padding:25px; }
+        body[data-view="stats"] #resultsSection,
+        body[data-view="account"] #accountSection,
+        body[data-view="settings"] #settingsSection,
+        body[data-view="about"] #authorSection,
+        body[data-view="contact"] #contactSection,
+        body[data-view="policies"] #policySection,
+        body[data-view="admin"] #adminSection,
+        body[data-view="ranking"] #rankingSection { display:block !important; }
+        body[data-view="exam"] #examSection,
+        body[data-view="exam"] #miniTestSection { display:block !important; }
+        body[data-view="home"] main { display:grid; }
+        body.dark .hero-header { background:linear-gradient(180deg,#1d3550,#294766 70%,#1c3550); }
+        body.dark .hero-header h1 { color:#162c4b; background:#fdf8eb; }
+        body.dark .hero-verse-label { color:#fff; }
+        body.dark .quran-side-links button { color:var(--text); }
+        body.dark .reader-frame-wrap { background:#fff; }
+        @media (max-width:1100px) {
+            .nav-inner { width:calc(100% - 24px); }
+            .nav-controls { gap:2px; }
+            .nav-button { padding:0 8px; font-size:12px; }
+            main { grid-template-columns:200px minmax(360px,1fr); }
+            #homeQuranSidebar { grid-column:1; grid-row:1; }
+            #examSection { grid-column:2; grid-row:1; }
+            #settingsSection { grid-column:1 / -1; grid-row:2; }
+            #settingsSection .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .reader-layout { grid-template-columns:200px minmax(0,1fr); }
+            .reader-audio-panel { grid-column:1 / -1; }
+        }
+        @media (max-width:700px) {
+            .site-nav { position:relative; top:auto; padding:7px 0; background:#e9f2fd; }
+            .nav-inner { flex-wrap:wrap; }
+            .nav-controls { justify-content:flex-start; flex-wrap:wrap; }
+            .hero-header { min-height:260px; padding:24px 16px 35px; }
+            .hero-header h1 { padding:13px 15px; font-size:26px; }
+            .hero-verse-label { font-size:14px; }
+            .quick-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            main { grid-template-columns:1fr; }
+            #homeQuranSidebar, #examSection, #settingsSection { grid-column:1; grid-row:auto; }
+            #settingsSection .form-grid { grid-template-columns:1fr; }
+            .reader-page { padding:10px; }
+            .reader-layout { grid-template-columns:1fr; }
+            .reader-audio-panel { grid-column:auto; }
+            .reader-spread { min-height:420px; grid-template-columns:1fr; }
+            .mushaf-leaf { min-height:410px; padding:30px 18px 38px; }
+            .mushaf-leaf[data-mobile-hidden="true"] { display:none; }
+            .reader-page-controls button { padding:0 10px; font-size:12px; }
+            .reader-tabs { overflow:auto; }
+            .reader-tabs button { white-space:nowrap; }
+            body:not([data-view="home"]) .site-nav .nav-inner { align-items:flex-start; flex-direction:column; padding:8px 12px; }
+            .view-toolbar { padding:8px 12px; }
+            footer.site-footer { padding:12px; }
+            .footer-main { align-items:flex-start; flex-direction:column; gap:10px; }
+            .footer-links { justify-content:flex-start; }
+            .footer-links button { padding:0 8px; font-size:11px; }
+            .footer-bottom { text-align:left; }
+        }
+    </style>
+</head>
+<body>
+    <section class="verse-banner" id="quranVerse" aria-label="Fotir surasi, 32-oyat">
+        <p class="verse" lang="ar" dir="rtl">ثُمَّ أَوْرَثْنَا الْكِتَابَ الَّذِينَ اصْطَفَيْنَا مِنْ عِبَادِنَا</p>
+        <p class="verse-ref" lang="ar" dir="rtl">سورة فاطر — الآية ٣٢</p>
+    </section>
+
+    <nav class="site-nav" id="siteNav" aria-label="Asosiy menyu">
+        <div class="nav-inner">
+            <span class="nav-brand">
+                <svg viewBox="0 0 64 54" aria-hidden="true">
+                    <path d="M32 13C22 4 11 5 4 9v32c10-4 19-2 28 6 9-8 18-10 28-6V9c-7-4-18-5-28 4Z" fill="#fff" stroke="#1261ad" stroke-width="3"/>
+                    <path d="M32 13v34M10 15c7-2 13-1 18 3M54 15c-7-2-13-1-18 3M10 23c7-2 13-1 18 3M54 23c-7-2-13-1-18 3" fill="none" stroke="#d49a32" stroke-width="2"/>
+                    <path d="m32 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#d49a32"/>
+                </svg>
+                <span>QUR'ON<br>BILIMDONI</span>
+            </span>
+            <div class="nav-controls">
+                <button class="nav-button" type="button" data-open-view="home" data-nav-key="home">Bosh sahifa</button>
+                <button class="nav-button" type="button" data-open-view="quran" data-nav-key="quran">Qur'on Karim</button>
+                <button class="nav-button" type="button" data-open-view="stats" data-nav-key="stats">Statistika</button>
+                <button class="nav-button" type="button" data-open-view="ranking" data-nav-key="ranking">Reyting</button>
+                <button class="nav-button" type="button" data-open-view="about" data-nav-key="about">Biz haqimizda</button>
+                <details class="nav-menu">
+                    <summary class="nav-button" data-nav-key="settings">⚙ Sozlamalar</summary>
+                    <div class="nav-menu-panel">
+                        <button class="nav-button" type="button" data-open-view="settings" data-nav-key="settings">Sozlamalar</button>
+                        <button class="nav-button" type="button" data-open-view="exam" data-nav-key="exam">Imtihon</button>
+                        <button class="nav-button" type="button" data-open-view="account" data-nav-key="account">Kabinet / Kirish</button>
+                        <button class="nav-button" type="button" data-open-view="contact" data-nav-key="contact">Aloqa</button>
+                        <button class="nav-button" type="button" data-open-view="policies" data-nav-key="terms">Shartlar va maxfiylik</button>
+                        <button class="nav-button admin-only" id="adminNavButton" type="button" data-open-view="admin" hidden>Admin</button>
+                    </div>
+                </details>
+                <select class="nav-select" id="languageSelect" aria-label="Tilni tanlang">
+                    <option value="uz">O‘zbekcha</option>
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+                <button class="nav-button" id="authButton" type="button" aria-label="Shaxsiy kabinet">Kirish</button>
+            </div>
+        </div>
+    </nav>
+    <div class="view-toolbar" id="viewToolbar" hidden>
+        <button class="back-button" id="backButton" type="button">← Orqaga</button>
+        <strong id="viewTitle"></strong>
+        <span class="view-toolbar-spacer"></span>
+        <button class="nav-button" id="viewAuthButton" type="button">Kirish</button>
+    </div>
+
+    <header class="hero-header" id="homeSection">
+        <svg class="hero-scene" viewBox="0 0 1365 315" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="sceneSky" x2="0" y2="1">
+                    <stop stop-color="#7ebeff"/>
+                    <stop offset="1" stop-color="#f6fbff"/>
+                </linearGradient>
+                <linearGradient id="sceneGold" x2="0" y2="1">
+                    <stop stop-color="#f4c768"/>
+                    <stop offset="1" stop-color="#a96b19"/>
+                </linearGradient>
+            </defs>
+            <path d="M0 0h1365v315H0z" fill="url(#sceneSky)"/>
+            <path d="M0 248c105-49 172-30 262-4 108-65 190-45 281-14 123-65 209-45 318-11 110-55 188-49 291-12 77-37 149-35 213-9v117H0z" fill="#d3e9f8" opacity=".8"/>
+            <g fill="#f7fbff" stroke="#90b6d6" stroke-width="2" opacity=".78">
+                <path d="M55 278V159h20V98h12v61h18v119zM46 159l39-65 39 65z"/>
+                <path d="M94 278v-77h30v77m-37-77 22-38 22 38z"/>
+                <path d="M1005 278v-72q45-78 90 0v72zM1122 278v-92q46-82 92 0v92zM1248 278v-70q40-72 80 0v70z"/>
+                <path d="M986 278v-74h249v74zM1020 204v-32h18v32m44 0v-32h18v32m44 0v-32h18v32m44 0v-32h18v32"/>
+                <path d="M1046 205v-104h15V58h10v43h15v104zM1035 101l31-55 31 55z"/>
+                <path d="M1262 206v-92h13V74h9v40h13v92zM1253 114l26-46 26 46z"/>
+            </g>
+            <g fill="#1764a6" stroke="#d4a044" stroke-width="2" opacity=".85">
+                <path d="M1005 206q45-78 90 0zM1122 186q46-82 92 0zM1248 208q40-72 80 0z"/>
+                <path d="M1046 101l25-43 25 43zM1262 114l17-32 18 32z"/>
+                <path d="M1020 278v-42q16-31 32 0v42zm59 0v-42q16-31 32 0v42zm59 0v-42q16-31 32 0v42zm59 0v-42q16-31 32 0v42z"/>
+            </g>
+            <g fill="none" stroke="#e4b85e" stroke-width="3" opacity=".72">
+                <path d="M1036 219h16m43 0h16m43 0h16m43 0h16M1068 78v23m210-8v21"/>
+                <path d="M0 292c116-10 173-4 277 9m759-7c122-18 205-7 329 5"/>
+            </g>
+            <g fill="none" stroke="#d19a43" stroke-width="3" opacity=".7">
+                <path d="M18 0v68m0 0-19 31h38zM1328 0v75m0 0-20 33h40z"/>
+                <path d="M35 99h6v27h-6zm1280 9h6v27h-6z"/>
+            </g>
+            <g transform="translate(90 187)" opacity=".8">
+                <path d="M0 61 74 9l75 52-17 10H17z" fill="#7a481d" stroke="#b57b35" stroke-width="5"/>
+                <path d="m18 59 56-39 57 39-12 5H30z" fill="#fff9e9" stroke="#d49a32" stroke-width="3"/>
+                <path d="M74 21v40M29 51l45 10 43-10" fill="none" stroke="#125099" stroke-width="3"/>
+                <path d="m15 72 59 26 59-26M31 75l43 47 43-47" fill="none" stroke="#7a481d" stroke-width="7"/>
+            </g>
+        </svg>
+        <p class="brand">Qur'on Bilimdoni</p>
+        <p class="hero-verse-label">Fotir surasi, 32-oyat</p>
+        <h1 lang="ar" dir="rtl">ثُمَّ أَوْرَثْنَا الْكِتَابَ الَّذِينَ اصْطَفَيْنَا مِنْ عِبَادِنَا</h1>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <p class="subtitle">Allohning so‘zini o‘rganing, hayotingizni nur bilan to‘ldiring.</p>
+        <button class="hero-cta" type="button" data-open-view="exam">▶ &nbsp; Imtihonni boshlash &nbsp; ›</button>
+    </header>
+
+    <section class="quick-links" aria-label="Tezkor bo‘limlar">
+        <button class="quick-card" type="button" data-open-view="quran"><span class="quick-icon">📖</span><span><strong>Qur'on Karim</strong><small>Mushaf, tarjima va tafsir</small></span><b class="quick-arrow">›</b></button>
+        <button class="quick-card" type="button" data-open-view="exam"><span class="quick-icon">☑️</span><span><strong>Imtihon</strong><small>Qur'on bilimini sinang</small></span><b class="quick-arrow">›</b></button>
+        <button class="quick-card" type="button" data-open-view="stats"><span class="quick-icon">📊</span><span><strong>Statistika</strong><small>Natijalaringizni ko‘ring</small></span><b class="quick-arrow">›</b></button>
+        <button class="quick-card" type="button" data-open-view="ranking"><span class="quick-icon">🏆</span><span><strong>Reyting</strong><small>Ishtirokchilar natijalari</small></span><b class="quick-arrow">›</b></button>
+        <button class="quick-card" type="button" data-open-view="about"><span class="quick-icon">🎓</span><span><strong>Biz haqimizda</strong><small>Loyiha haqida</small></span><b class="quick-arrow">›</b></button>
+    </section>
+
+    <main>
+        <aside class="card dashboard-card" id="homeQuranSidebar">
+            <h2 class="dashboard-title">📖 Qur'on Karim</h2>
+            <div class="quran-side-links">
+                <button type="button" data-open-view="quran" data-reader-tab-target="mushaf">📖 Mushaf (onlayn o‘qish) <span>›</span></button>
+                <button type="button" data-open-view="quran" data-reader-audio-target="true">🎧 Tilovat va qori <span>›</span></button>
+                <button type="button" data-open-view="quran" data-reader-tab-target="translation">✍ Tarjima <span>›</span></button>
+                <button type="button" data-open-view="quran" data-reader-tab-target="memorize">🔖 Yodlash rejasi <span>›</span></button>
+                <button type="button" data-open-view="about">⭐ Qur'on haqida <span>›</span></button>
+            </div>
+        </aside>
+        <section class="card section-card dashboard-card" id="resultsSection">
+            <h2 class="dashboard-title">⭐ So‘nggi natijalar</h2>
+            <div class="dashboard-content">
+                <p class="section-copy">Imtihonlaringiz tarixi shaxsiy kabinetingizda ko‘rinadi.</p>
+                <ul id="latestResultsList" class="result-list"><li>Shaxsiy natijalar hisobga kirgandan keyin ko‘rinadi.</li></ul>
+                <button class="nav-button" type="button" data-open-view="account">Hisobga kirish</button>
+            </div>
+        </section>
+        <section class="card section-card" id="rankingSection">
+            <h2>🏆 Reyting</h2>
+            <p class="section-copy">Global reyting hozircha mavjud emas. Shaxsiy imtihon natijalaringizni statistika bo‘limida ko‘rishingiz mumkin.</p>
+            <button class="primary" type="button" data-open-view="stats">Shaxsiy statistikani ochish</button>
+        </section>
+
+        <section class="card mini-test-card" id="miniTestSection" aria-label="Qur'on bilimlari mini-imtihoni">
+            <div class="welcome" id="welcome">
+                <div class="seal" aria-hidden="true">۞</div>
+                <h2>Qur'on haqidagi mini-test</h2>
+                <p>5 ta savol, har birida bitta to‘g‘ri javob. Javobingizni tekshirgach, keyingi savolga o‘tasiz.</p>
+                <button class="primary" id="startButton" type="button">Imtihonni boshlash</button>
+            </div>
+
+            <div class="quiz" id="quiz" aria-live="polite">
+                <div class="quiz-top">
+                    <span id="questionNumber"></span>
+                    <span id="scoreLabel">To‘g‘ri: 0</span>
+                </div>
+                <div class="track" role="progressbar" aria-label="Imtihon jarayoni" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+                    <div class="bar" id="progressBar"></div>
+                </div>
+                <h2 class="question" id="questionText"></h2>
+                <div class="answers" id="answers"></div>
+                <p class="feedback" id="feedback" aria-live="polite"></p>
+                <div class="quiz-bottom">
+                    <span class="hint">Javobni tanlab, tekshirish tugmasini bosing.</span>
+                    <button class="primary" id="actionButton" type="button" disabled>Javobni tekshirish</button>
+                </div>
+            </div>
+
+            <div class="result" id="result" aria-live="polite">
+                <div class="seal" aria-hidden="true">✓</div>
+                <h2>Imtihon yakunlandi</h2>
+                <div class="score" id="finalScore"></div>
+                <p class="summary" id="summary"></p>
+                <button class="primary" id="retryButton" type="button">Qayta ishlash</button>
+            </div>
+        </section>
+
+        <section class="card section-card page-section dashboard-card" id="examSection">
+            <h2 class="dashboard-title">☑️ Imtihon bo‘limi</h2>
+            <div class="dashboard-content">
+            <p class="section-copy">Juz, sura yoki sahifa bo‘yicha tanlang. Savollar faqat manbasi qayd etilgan va tekshirilgan savollar bankidan olinadi.</p>
+            <div class="range-columns">
+                <label class="field">Tanlash turi
+                    <select id="examScope">
+                        <option value="juz">Juz (1–30)</option>
+                        <option value="surah">Sura (1–114)</option>
+                        <option value="page">Madina Mushafi sahifasi (1–604)</option>
+                    </select>
+                </label>
+                <label class="field">Boshlanish raqami
+                    <input id="rangeFrom" type="number" min="1" max="30" value="1" required>
+                </label>
+                <label class="field">Yakun raqami
+                    <input id="rangeTo" type="number" min="1" max="30" value="1" required>
+                </label>
+                <label class="field" id="examQuestionCountField">Savollar soni
+                    <input id="examQuestionCount" type="number" min="1" max="50" value="10">
+                </label>
+            </div>
+            <div class="range-columns" id="examOptionsRow" style="margin-top:10px">
+                <label class="field" id="examTypeRow">Imtihon turi
+                    <select id="examType">
+                        <option value="mixed">Aralash hifz imtihoni</option>
+                        <option value="continuation">Oyat davomini topish</option>
+                        <option value="beginning">Oyat boshini topish</option>
+                        <option value="ending">Oyat oxirini topish</option>
+                        <option value="complete">Oyatni to‘liq davom ettirish</option>
+                        <option value="mutashabih">Mutashobih oyatlar</option>
+                        <option value="sequence">Oyatlar ketma-ketligi</option>
+                        <option value="surah">Qaysi sura ekanini topish</option>
+                        <option value="ayah-number">Oyat raqamini topish</option>
+                        <option value="surah-opening">Sura boshlanishi</option>
+                        <option value="surah-ending">Sura tugashi</option>
+                        <option value="neighboring">Oldingi/keyingi oyat</option>
+                    </select>
+                </label>
+                <button class="primary" id="startHifzExam" type="button">▶ Boshlash</button>
+            </div>
+            <div class="action-row">
+                <span id="examSetupStatus" class="status-message" role="status"></span>
+            </div>
+            <div class="info-strip">ℹ️ Imtihonda tanlangan bo‘lim doirasidagi Qur'on savollari beriladi.</div>
+            <div id="activeExam" hidden>
+                <div class="quiz-top"><span id="apiQuestionNumber"></span><span id="apiExamProgress"></span></div>
+                <h3 class="question" id="apiQuestionText"></h3>
+                <div class="answers" id="apiAnswers"></div>
+                <p class="feedback" id="apiFeedback" aria-live="polite"></p>
+                <div class="action-row">
+                    <button class="primary" id="apiAnswerButton" type="button" disabled>Javobni tekshirish</button>
+                </div>
+                <div id="apiExamResult" class="status-message" aria-live="polite"></div>
+            </div>
+            </div>
+        </section>
+
+        <section class="card section-card page-section" id="accountSection">
+            <h2>Shaxsiy kabinet</h2>
+            <p class="section-copy">Ro‘yxatdan o‘ting yoki hisobingizga kiring. Rozilik berilmaguncha yangi hisob ochilmaydi.</p>
+            <div id="accountSummary" hidden>
+                <p id="accountName"></p>
+                <div class="action-row">
+                    <button class="primary" id="loadHistory" type="button">Imtihonlar tarixini ko‘rish</button>
+                    <button class="nav-button" id="logoutButton" type="button">Chiqish</button>
+                </div>
+            </div>
+            <div id="authForms" class="form-grid">
+                <form id="loginForm">
+                    <h3>Kirish</h3>
+                    <label class="field">Elektron pochta<input type="email" name="email" autocomplete="email" required></label>
+                    <label class="field">Parol<input type="password" name="password" autocomplete="current-password" required></label>
+                    <div class="action-row"><button class="primary" type="submit">Kirish</button></div>
+                </form>
+                <form id="registerForm">
+                    <h3>Ro‘yxatdan o‘tish</h3>
+                    <label class="field">Ism va familiya<input name="displayName" autocomplete="name" required minlength="2"></label>
+                    <label class="field">Elektron pochta<input type="email" name="email" autocomplete="email" required></label>
+                    <label class="field">Parol (kamida 12 belgi)<input type="password" name="password" autocomplete="new-password" minlength="12" required></label>
+                    <label class="checkline"><input type="checkbox" name="acceptedTerms" required> Foydalanish shartlarini qabul qilaman.</label>
+                    <label class="checkline"><input type="checkbox" name="acceptedPrivacy" required> Maxfiylik siyosatiga roziman.</label>
+                    <div class="action-row"><button class="primary" type="submit">Hisob yaratish</button></div>
+                </form>
+            </div>
+            <p id="accountStatus" class="status-message" role="status"></p>
+            <ul id="historyList" class="result-list"></ul>
+        </section>
+
+        <section class="card section-card page-section dashboard-card" id="settingsSection">
+            <h2 class="dashboard-title">⚙️ Sozlamalar</h2>
+            <div class="dashboard-content">
+            <p class="section-copy">Til, ovoz, rang va imtihon tanlovlari.</p>
+            <div class="form-grid">
+                <label class="field">Interfeys tili
+                    <select id="settingsLanguage">
+                        <option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ar">العربية</option>
+                    </select>
+                </label>
+                <label class="field">Dizayn rejimi
+                    <select id="settingsTheme"><option value="light">Yorug‘</option><option value="dark">Qorong‘i</option></select>
+                </label>
+                <label class="field" id="settingQuestionCountField">Savollar soni
+                    <input id="settingsQuestionCount" type="number" min="1" max="50" value="10">
+                </label>
+                <label class="field" id="settingTimeField">Imtihon vaqti (daqiqa; 0 — cheklovsiz)
+                    <input id="settingsTime" type="number" min="0" max="180" value="0">
+                </label>
+                <label class="field">Matn o‘lchami
+                    <select id="settingsTextScale"><option value="small">Kichik</option><option value="normal">O‘rtacha</option><option value="large">Katta</option></select>
+                </label>
+                <label class="checkline" id="settingShuffleField"><input id="settingsShuffle" type="checkbox"> Savollarni aralashtirish</label>
+                <label class="checkline"><input id="settingsSound" type="checkbox"> Ovozli bildirishnomalar</label>
+            </div>
+            <div class="action-row">
+                <button class="primary" id="saveSettings" type="button">Sozlamalarni saqlash</button>
+                <button class="nav-button" id="themeButton" type="button" aria-pressed="false">🌙 Qorong‘i</button>
+                <span id="settingsStatus" class="status-message" role="status"></span>
+            </div>
+            </div>
+        </section>
+
+        <section class="card section-card page-section" id="authorSection">
+            <h2>Veb-sahifa haqida</h2>
+            <p class="section-copy">Qur'on Bilimdoni — Qur'on o‘qish, yodlash va bilimni sinash uchun yaratilgan ta’limiy veb-platforma. Mushaf sahifalari tekshirilgan Uthmoniy matn asosida tuziladi; oyat matni taxminan yozilmaydi va o‘zgartirilmaydi.</p>
+            <div id="authorDetails">Ma’lumot yuklanmoqda…</div>
+            <h3>Foydalanilgan manbalar</h3>
+            <ul class="source-list">
+                <li><a href="https://api.alquran.cloud/" target="_blank" rel="noopener noreferrer">AlQuran Cloud API — Qur'on matni, sahifalar, tarjima, qiroat va tafsir</a></li>
+                <li><a href="https://islamic.network/" target="_blank" rel="noopener noreferrer">Islamic Network CDN — oyatma-oyat qiroat audiosi</a></li>
+                <li><a href="https://quran.ksu.edu.sa/" target="_blank" rel="noopener noreferrer">King Saud University — Ayat elektron mushaf va o‘qish namunasi</a></li>
+                <li><a href="https://github.com/quran/quran.com-images" target="_blank" rel="noopener noreferrer">Quran.com images — sahifa tasvirlari generatori va loyiha ma’lumoti</a></li>
+                <li><a href="https://tanzil.net/trans/" target="_blank" rel="noopener noreferrer">Tanzil — Qur'on tarjimalari va foydalanish shartlari</a></li>
+                <li><a href="https://quranicaudio.com/" target="_blank" rel="noopener noreferrer">QuranicAudio — qorilar va tilovatlar</a></li>
+            </ul>
+        </section>
+
+        <section class="card section-card page-section admin-only" id="adminSection" hidden>
+            <h2>Administrator: savol qo‘shish</h2>
+            <p class="section-copy">Faqat o‘zingiz tekshirgan matnni kiriting. Manba va oyat havolasini ko‘rsating. Tizim matnni tashqi manbadan o‘zi tekshirmaydi.</p>
+            <form id="questionForm">
+                <div class="form-grid">
+                    <label class="field full">Savol — O‘zbekcha<textarea name="promptUz" required></textarea></label>
+                    <label class="field full">Question — English<textarea name="promptEn" required></textarea></label>
+                    <label class="field full">السؤال — العربية<textarea name="promptAr" dir="rtl" required></textarea></label>
+                    <label class="field">Javoblar (har qatorga bittadan, O‘zbekcha)<textarea name="optionsUz" required></textarea></label>
+                    <label class="field">Answers (one per line, English)<textarea name="optionsEn" required></textarea></label>
+                    <label class="field">الإجابات (one per line, العربية)<textarea name="optionsAr" dir="rtl" required></textarea></label>
+                    <label class="field">To‘g‘ri javob tartib raqami (1 dan boshlanadi)<input name="answerNumber" type="number" min="1" value="1" required></label>
+                    <label class="field">Imtihon turi
+                        <select name="examType">
+                            <option value="mixed">Aralash</option><option value="continuation">Davom</option><option value="beginning">Boshi</option><option value="ending">Oxiri</option><option value="complete">To‘liq</option><option value="mutashabih">Mutashobih</option><option value="sequence">Ketma-ketlik</option><option value="surah">Sura</option><option value="ayah-number">Oyat raqami</option><option value="surah-opening">Sura boshlanishi</option><option value="surah-ending">Sura tugashi</option><option value="neighboring">Qo‘shni oyatlar</option>
+                        </select>
+                    </label>
+                    <label class="field">Juz (1–30)<input name="juzNumber" type="number" min="1" max="30" required></label>
+                    <label class="field">Sura raqami (1–114)<input name="surahNumber" type="number" min="1" max="114" required></label>
+                    <label class="field">Sahifa (1–604)<input name="pageNumber" type="number" min="1" max="604" required></label>
+                    <label class="field">Oyat raqami<input name="ayahNumber" type="number" min="1" required></label>
+                    <label class="field full">Manba / mushaf nashri va havola<textarea name="sourceReference" required></textarea></label>
+                    <label class="field full">Izoh (uz / en / ar — har qatorda bittadan)<textarea name="explanations" required></textarea></label>
+                    <label class="checkline full"><input name="isVerified" type="checkbox"> Manba va matnni o‘zim tekshirdim</label>
+                </div>
+                <div class="action-row"><button class="primary" type="submit">Tekshirilgan savolni saqlash</button></div>
+                <p id="adminStatus" class="status-message" role="status"></p>
+            </form>
+            <div class="action-row"><button class="nav-button" id="loadAdminQuestions" type="button">Savollar ro‘yxatini yangilash</button></div>
+            <ul id="adminQuestionList" class="result-list"></ul>
+        </section>
+
+        <section class="card section-card page-section" id="contactSection">
+            <h2>Biz bilan bog‘lanish</h2>
+            <p class="section-copy">Savol, taklif yoki shikoyat yuboring.</p>
+            <div class="contact-links">
+                <a href="tel:+998901551085">Telefon: +998 90 155 10 85</a>
+                <a href="https://t.me/Otkirbek_2008" target="_blank" rel="noopener noreferrer">Telegram: @Otkirbek_2008</a>
+                <a href="mailto:otkirbekqori2008@gmail.com">Elektron pochta yuborish</a>
+            </div>
+            <form id="contactForm" class="form-grid" style="margin-top:20px">
+                <label class="field">Ismingiz<input name="name" required></label>
+                <label class="field">Elektron pochtangiz<input name="email" type="email" required></label>
+                <label class="field full">Murojaat<textarea name="message" required></textarea></label>
+                <div class="action-row"><button class="primary" type="submit">Email dasturida yozish</button></div>
+            </form>
+        </section>
+
+        <section class="card section-card page-section" id="policySection">
+            <h2>Foydalanish shartlari va siyosatlar</h2>
+            <p class="section-copy">Quyidagi qisqa mazmunlar loyiha boshlang‘ich namunasi. Nashrdan oldin tegishli qonunchilik bo‘yicha huquqshunos bilan tekshiring.</p>
+            <article class="policy-block"><h3>Foydalanish shartlari</h3><p>Hisob ma’lumotlarini to‘g‘ri saqlang va imtihonlardan halol foydalaning. Administrator savollarni tekshirishi, yangilashi yoki olib tashlashi mumkin. Xizmat o‘zgarishi mumkin; natijalar ta’limiy maqsadda saqlanadi.</p></article>
+            <article class="policy-block"><h3>Maxfiylik siyosati</h3><p>Hisob, sozlama va imtihon natijalari xizmatni taqdim etish uchun saqlanadi. Parollar ochiq matnda emas, xeshlangan shaklda saqlanadi. Foydalanuvchi o‘z hisobini o‘chirishi mumkin. Qonuniy talab bo‘lmasa, shaxsiy ma’lumotlar ruxsatsiz tarqatilmaydi.</p></article>
+            <article class="policy-block"><h3>Cookie va ma’lumotlardan foydalanish</h3><p>Faqat kirish sessiyasi uchun zarur cookie hamda til va dizayn tanlovlarini eslab qolish uchun brauzer xotirasi ishlatiladi. Cookie’larni brauzer sozlamalarida boshqarishingiz mumkin.</p></article>
+            <article class="policy-block"><h3>Mualliflik huquqi</h3><p>Sayt kodi, dizayn va original materiallar tegishli huquq egalari bilan himoyalanadi. Qur’on matni ommaga tekshirilgan manbadan olinishi, nashr huquqlari va manba shartlari alohida tekshirilishi lozim.</p></article>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <svg viewBox="0 0 64 54" aria-hidden="true">
+                    <path d="M32 13C22 4 11 5 4 9v32c10-4 19-2 28 6 9-8 18-10 28-6V9c-7-4-18-5-28 4Z" fill="#fff" stroke="#d49a32" stroke-width="3"/>
+                    <path d="M32 13v34M10 15c7-2 13-1 18 3M54 15c-7-2-13-1-18 3" fill="none" stroke="#d49a32" stroke-width="2"/>
+                </svg>
+                <span><strong>QUR'ON<br>BILIMDONI</strong><small>“Bilim — najot kalitidir”</small></span>
+            </div>
+            <nav class="footer-links" aria-label="Pastki menyu">
+                <button type="button" data-open-view="about">ⓘ Biz haqimizda</button>
+                <button type="button" data-open-view="policies">▤ Foydalanish shartlari</button>
+                <button type="button" data-open-view="policies">◈ Maxfiylik siyosati</button>
+                <button type="button" data-open-view="contact">✉ Bog‘lanish</button>
+            </nav>
+            <div class="footer-social" aria-label="Aloqa havolalari">
+                <a href="tel:+998901551085" aria-label="Telefon">☎</a>
+                <a href="https://t.me/Otkirbek_2008" target="_blank" rel="noopener noreferrer" aria-label="Telegram">➤</a>
+                <a href="mailto:otkirbekqori2008@gmail.com" aria-label="Elektron pochta">@</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 QUR'ON BILIMDONI. Barcha huquqlar himoyalangan.</div>
+    </footer>
+    <section class="reader-page" id="quranReaderSection" hidden aria-label="Qur'on mushafi">
+        <div class="reader-intro">
+            <div>
+                <h2>Qur'on Karim</h2>
+                <p>Faqat tekshirilgan sahifa tasvirlari tanlangan qiroat va roviyga moslab ko‘rsatiladi. Kompyuterda Mushaf o‘ngdan chapga ikki bet ochiladi.</p>
+            </div>
+        </div>
+        <div class="reader-tabs" role="tablist" aria-label="Qur'on bo‘limlari">
+            <button type="button" class="reader-tool-button primary-tab" data-reader-tab="mushaf" aria-pressed="true">📖 Mushaf</button>
+            <button type="button" class="reader-tool-button" data-reader-tab="translation" aria-pressed="false">✍ Tarjima va tafsir</button>
+            <button type="button" class="reader-tool-button" data-reader-tab="memorize" aria-pressed="false">🔖 Yodlash rejasi</button>
+        </div>
+        <div class="reader-layout">
+            <aside class="reader-panel">
+                <h3>📖 Qiroat va Mushaf sozlamalari</h3>
+                <div class="reader-panel-body">
+                    <label class="reader-field">Qiroat imomini tanlash
+                        <select id="readerQiraatImam">
+                            <option value="nafi">Nofi' al-Madaniy</option>
+                            <option value="ibn-kathir">Ibn Kasir al-Makkiy</option>
+                            <option value="abu-amr">Abu Amr al-Basriy</option>
+                            <option value="ibn-amir">Ibn Omir ash-Shomiy</option>
+                            <option value="asim" selected>Osim al-Kufiy</option>
+                            <option value="hamza">Hamza al-Kufiy</option>
+                            <option value="kisai">Kisoi al-Kufiy</option>
+                            <option value="abu-jafar">Abu Ja'far al-Madaniy</option>
+                            <option value="yaqub">Ya'qub al-Hadramiy</option>
+                            <option value="khalaf">Xalaf al-Osher</option>
+                        </select>
+                    </label>
+                    <fieldset class="reader-choice-group">
+                        <legend>Roviy tanlash</legend>
+                        <div class="reader-choice-options" id="readerNarratorOptions"></div>
+                    </fieldset>
+                    <div>
+                        <strong class="reader-choice-title">Mushaf tanlash</strong>
+                        <div class="reader-mushaf-options" id="readerMushafChoices"></div>
+                        <p class="reader-status" id="mushafChoiceStatus" role="status"></p>
+                    </div>
+                    <label class="reader-field">Sahifa (1–604)
+                        <input id="readerPageNumber" type="number" min="1" max="604" value="1">
+                    </label>
+                    <p class="reader-status" id="readerStatus" role="status"></p>
+                </div>
+            </aside>
+            <div class="reader-spread-wrap">
+                <div id="mushafReaderView">
+                <div class="reader-spread" id="readerSpread" aria-label="O‘ngdan chapga joylashgan Mushaf sahifalari">
+                    <article class="mushaf-leaf" id="rightMushafLeaf">
+                        <h4 id="rightPageSurah">Qur'on Karim</h4>
+                        <img class="mushaf-page-image" id="rightPageImage" alt="Mushaf o‘ng sahifasi" hidden>
+                        <div class="mushaf-text" id="rightPageText" lang="ar" dir="rtl"></div>
+                    </article>
+                    <article class="mushaf-leaf" id="leftMushafLeaf">
+                        <h4 id="leftPageSurah">Qur'on Karim</h4>
+                        <img class="mushaf-page-image" id="leftPageImage" alt="Mushaf chap sahifasi" hidden>
+                        <div class="mushaf-text" id="leftPageText" lang="ar" dir="rtl"></div>
+                    </article>
+                </div>
+                <div class="reader-page-controls reader-mushaf-page-controls">
+                    <button id="readerPrevPage" type="button">Oldingi sahifa ▶</button>
+                    <span class="reader-page-label" id="readerPageLabel">1 / 604</span>
+                    <button id="readerNextPage" type="button">◀ Keyingi sahifa</button>
+                </div>
+                </div>
+                <section id="translationReaderView" hidden>
+                    <h3>Tarjima va tafsir manbalari</h3>
+                    <p class="reader-reading-text">Mavjud katalogdan tarjima va tafsirlarni tanlang, qurilmaga yuklab oling va faqat ko‘rsatmoqchi bo‘lgan nashrlaringizni belgilang.</p>
+                    <p class="reader-status" id="translationPageStatus" role="status"></p>
+                    <div class="reader-edition-manager">
+                        <label class="reader-field">Nashrlarni qidirish
+                            <input id="editionSearch" type="search" placeholder="Til, tarjimon yoki tafsir nomi">
+                        </label>
+                        <label class="reader-field">Mavjud tarjima va tafsirlar
+                            <select id="editionCatalog" multiple size="7" aria-label="Yuklab olinadigan tarjima va tafsirlar"></select>
+                        </label>
+                        <p class="reader-status">Bir nechta nashrni tanlash uchun kompyuterda Ctrl tugmasini bosib belgilang.</p>
+                        <button class="reader-update" id="downloadEditionsButton" type="button">Tanlanganlarni yuklab olish</button>
+                        <p class="reader-status" id="editionCatalogStatus" role="status"></p>
+                        <strong>Qurilmaga yuklanganlar — ko‘rinadiganlarini belgilang:</strong>
+                        <div class="reader-downloaded-list" id="downloadedEditionsList"></div>
+                        <div class="reader-range">
+                            <label class="reader-field">Tarjima shrift o‘lchami
+                                <select id="translationFontSize">
+                                    <option value="14px">Kichik</option>
+                                    <option value="16px" selected>O‘rtacha</option>
+                                    <option value="19px">Katta</option>
+                                    <option value="23px">Juda katta</option>
+                                </select>
+                            </label>
+                            <label class="reader-field">Tarjima shrift turi
+                                <select id="translationFontFamily">
+                                    <option value='Georgia,"Times New Roman",serif'>Kitob uslubi</option>
+                                    <option value='"Segoe UI",Arial,sans-serif'>Sodda</option>
+                                    <option value='"Traditional Arabic","Noto Naskh Arabic",serif'>Arab yozuvi</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="reader-page-controls">
+                        <button id="translationPrevPage" type="button">◀ Oldingi tarjima sahifasi</button>
+                        <span class="reader-page-label" id="translationPageLabel">1 / 604</span>
+                        <button id="translationNextPage" type="button">Keyingi tarjima sahifasi ▶</button>
+                    </div>
+                    <div id="translationAyahList" aria-live="polite"></div>
+                </section>
+                <section class="reader-reading-panel" id="memorizePanel" hidden>
+                    <h3>Yodlash rejasi</h3>
+                    <p class="reader-reading-text">Joriy sura va oyat oralig‘ini belgilab, shu qurilmada eslab qoling.</p>
+                    <label class="reader-memory"><input id="saveMemorizePlan" type="checkbox"> Ushbu oyat oralig‘ini yodlash rejasiga qo‘shish</label>
+                    <p class="reader-status" id="memorizeStatus" role="status"></p>
+                </section>
+            </div>
+            <aside class="reader-panel reader-audio-panel">
+                <h3>🔊 Audio boshqaruv</h3>
+                <div class="reader-panel-body">
+                    <label class="reader-field">Tanlangan rivoyatda mos qori
+                        <select id="readerReciter" disabled>
+                            <option value="">Qori ro‘yxati yuklanmoqda…</option>
+                        </select>
+                    </label>
+                    <p class="reader-status" id="reciterModeStatus" role="status"></p>
+                    <strong class="reader-choice-title">Qiroat oralig‘i</strong>
+                    <label class="reader-field">Boshlanish surasi
+                        <select id="readerSurah"><option value="">Yuklanmoqda…</option></select>
+                    </label>
+                    <label class="reader-field">Tugash surasi
+                        <select id="readerEndSurah"><option value="">Yuklanmoqda…</option></select>
+                    </label>
+                    <div class="reader-range">
+                        <label class="reader-field">Boshlanish oyati
+                            <input id="readerAyahStart" type="number" min="1" value="1">
+                        </label>
+                        <label class="reader-field">Tugash oyati
+                            <input id="readerAyahEnd" type="number" min="1" value="7">
+                        </label>
+                    </div>
+                    <button class="reader-update" id="readerGoButton" type="button">Tanlangan oraliqni ochish</button>
+                    <div class="reader-audio-controls">
+                        <button id="readerPlayPause" type="button" aria-label="Tilovatni ijro etish">▶</button>
+                        <button id="readerStop" type="button" aria-label="Tilovatni to‘xtatish">■</button>
+                        <button id="readerPrevSurah" type="button" aria-label="Oldingi sura">Sura ◀</button>
+                        <button id="readerNextSurah" type="button" aria-label="Keyingi sura">Sura ▶</button>
+                        <button id="readerPrevAyah" type="button" aria-label="Oldingi oyat">◀|</button>
+                        <button id="readerNextAyah" type="button" aria-label="Keyingi oyat">|▶</button>
+                        <label class="reader-memory"><input id="readerAutoNext" type="checkbox" checked> Keyingi oyat</label>
+                        <audio id="readerAudio" controls preload="none"></audio>
+                    </div>
+                    <label class="reader-field">Ovoz balandligi
+                        <input id="readerVolume" type="range" min="0" max="1" step="0.05" value="0.8">
+                    </label>
+                    <label class="reader-field">Audio tezligi
+                        <select id="readerAudioSpeed">
+                            <option value="0.25">0.25x</option>
+                            <option value="0.5">0.5x</option>
+                            <option value="0.6">0.6x</option>
+                            <option value="0.7">0.7x</option>
+                            <option value="0.8">0.8x</option>
+                            <option value="0.9">0.9x</option>
+                            <option value="1" selected>1x</option>
+                            <option value="1.1">1.1x</option>
+                            <option value="1.2">1.2x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="1.75">1.75x</option>
+                            <option value="2">2x</option>
+                        </select>
+                    </label>
+                    <label class="reader-field">Har bir oyat takrori
+                        <select id="readerAyahRepeatCount"></select>
+                    </label>
+                    <label class="reader-field">Oyatlar to‘plami takrori
+                        <select id="readerSetRepeatCount"></select>
+                    </label>
+                    <label class="reader-field">Oyatlar orasidagi tanaffus
+                        <select id="readerRepeatGap">
+                            <option value="0">Tanaffussiz</option>
+                            <option value="1">1 soniya</option>
+                            <option value="2">2 soniya</option>
+                            <option value="3">3 soniya</option>
+                            <option value="5">5 soniya</option>
+                            <option value="10">10 soniya</option>
+                        </select>
+                    </label>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <script>
+        const questions = [
+            {
+                text: "Qur'oni Karim nechta suradan iborat?",
+                answers: ["110 ta", "112 ta", "114 ta", "116 ta"],
+                correct: 2,
+                note: "Qur'oni Karim 114 ta suradan iborat."
+            },
+            {
+                text: "Qur'ondagi eng uzun sura qaysi?",
+                answers: ["Oli Imron", "Al-Baqara", "An-Niso", "Al-A'rof"],
+                correct: 1,
+                note: "Al-Baqara surasi Qur'ondagi eng uzun suradir."
+            },
+            {
+                text: "Al-Fotiha surasi nechta oyatdan iborat?",
+                answers: ["5 ta", "6 ta", "7 ta", "8 ta"],
+                correct: 2,
+                note: "Al-Fotiha surasi 7 oyatdan iborat."
+            },
+            {
+                text: "Oyatul Kursiy qaysi surada keladi?",
+                answers: ["Al-Baqara", "Yosin", "Ar-Rahmon", "Al-Mulk"],
+                correct: 0,
+                note: "Oyatul Kursiy Al-Baqara surasining 255-oyatidir."
+            },
+            {
+                text: "Qur'ondagi eng qisqa sura qaysi?",
+                answers: ["Al-Asr", "Al-Kavsar", "Al-Falaq", "An-Nasr"],
+                correct: 1,
+                note: "Al-Kavsar surasi 3 oyatdan iborat."
+            }
+        ];
+
+        const welcome = document.getElementById("welcome");
+        const quiz = document.getElementById("quiz");
+        const result = document.getElementById("result");
+        const answersBox = document.getElementById("answers");
+        const actionButton = document.getElementById("actionButton");
+        const feedback = document.getElementById("feedback");
+        const progress = document.querySelector('[role="progressbar"]');
+        let current = 0;
+        let score = 0;
+        let selected = -1;
+        let checked = false;
+
+        function renderQuestion() {
+            const question = questions[current];
+            selected = -1;
+            checked = false;
+            document.getElementById("questionNumber").textContent =
+                `${current + 1} / ${questions.length}-savol`;
+            document.getElementById("scoreLabel").textContent = `To‘g‘ri: ${score}`;
+            document.getElementById("questionText").textContent = question.text;
+            document.getElementById("progressBar").style.width =
+                `${(current / questions.length) * 100}%`;
+            progress.setAttribute("aria-valuenow", current);
+            feedback.textContent = "";
+            feedback.className = "feedback";
+            actionButton.textContent = "Javobni tekshirish";
+            actionButton.disabled = true;
+            answersBox.replaceChildren();
+
+            question.answers.forEach((answer, index) => {
+                const option = document.createElement("button");
+                option.type = "button";
+                option.className = "answer";
+                option.setAttribute("aria-pressed", "false");
+                const letter = document.createElement("span");
+                letter.className = "letter";
+                letter.textContent = String.fromCharCode(65 + index);
+                const text = document.createElement("span");
+                text.textContent = answer;
+                option.append(letter, text);
+                option.addEventListener("click", () => {
+                    if (checked) return;
+                    selected = index;
+                    answersBox.querySelectorAll(".answer").forEach(button => {
+                        button.classList.remove("selected");
+                        button.setAttribute("aria-pressed", "false");
+                    });
+                    option.classList.add("selected");
+                    option.setAttribute("aria-pressed", "true");
+                    actionButton.disabled = false;
+                });
+                answersBox.append(option);
+            });
+        }
+
+        function applyTranslationTypography() {
+            const list = document.getElementById("translationAyahList");
+            list.style.setProperty("--translation-font-size", document.getElementById("translationFontSize").value);
+            list.style.setProperty("--translation-font-family", document.getElementById("translationFontFamily").value);
+        }
+
+        function finishQuiz() {
+            quiz.classList.remove("active");
+            result.classList.add("active");
+            document.getElementById("finalScore").textContent = `${score} / ${questions.length}`;
+            const percentage = Math.round(score / questions.length * 100);
+            document.getElementById("summary").textContent = percentage === 100
+                ? "Ajoyib! Barcha savollarga to‘g‘ri javob berdingiz."
+                : percentage >= 60
+                    ? "Yaxshi natija! O‘rganishda davom eting."
+                    : "Yana bir bor urinib ko‘ring va bilimingizni mustahkamlang.";
+        }
+
+        function startQuiz() {
+            current = 0;
+            score = 0;
+            welcome.hidden = true;
+            result.classList.remove("active");
+            quiz.classList.add("active");
+            renderQuestion();
+        }
+
+        document.getElementById("startButton").addEventListener("click", startQuiz);
+        document.getElementById("retryButton").addEventListener("click", startQuiz);
+        actionButton.addEventListener("click", () => {
+            if (checked) {
+                current += 1;
+                if (current === questions.length) {
+                    progress.setAttribute("aria-valuenow", questions.length);
+                    document.getElementById("progressBar").style.width = "100%";
+                    finishQuiz();
+                } else {
+                    renderQuestion();
+                }
+                return;
+            }
+            if (selected < 0) return;
+
+            checked = true;
+            const question = questions[current];
+            const options = answersBox.querySelectorAll(".answer");
+            options.forEach((option, index) => {
+                option.disabled = true;
+                if (index === question.correct) option.classList.add("correct");
+            });
+            if (selected === question.correct) {
+                score += 1;
+                feedback.textContent = `To‘g‘ri! ${question.note}`;
+                feedback.classList.add("good");
+            } else {
+                options[selected].classList.add("wrong");
+                feedback.textContent = `Bu javob noto‘g‘ri. ${question.note}`;
+                feedback.classList.add("bad");
+            }
+            document.getElementById("scoreLabel").textContent = `To‘g‘ri: ${score}`;
+            progress.setAttribute("aria-valuenow", current + 1);
+            document.getElementById("progressBar").style.width =
+                `${((current + 1) / questions.length) * 100}%`;
+            actionButton.textContent = current === questions.length - 1
+                ? "Natijani ko‘rish"
+                : "Keyingi savol";
+        });
+
+        const languageSelect = document.getElementById("languageSelect");
+        const settingsLanguage = document.getElementById("settingsLanguage");
+        const themeButton = document.getElementById("themeButton");
+        const currentUserKey = "quran-bilimdoni-preferences";
+        const translations = {
+            uz: {
+                home: "Bosh sahifa", quran: "Qur'on Karim", exam: "Imtihon",
+                account: "Kabinet", settings: "Sozlamalar", about: "Biz haqimizda",
+                contact: "Aloqa", terms: "Foydalanish shartlari", privacy: "Maxfiylik siyosati",
+                stats: "Statistika", ranking: "Reyting",
+                login: "Kirish", logout: "Chiqish", light: "☀️ Yorug‘", dark: "🌙 Qorong‘i"
+            },
+            en: {
+                home: "Home", quran: "The Quran", exam: "Exams",
+                account: "Account", settings: "Settings", about: "About us",
+                contact: "Contact", terms: "Terms of use", privacy: "Privacy policy",
+                stats: "Statistics", ranking: "Ranking",
+                login: "Sign in", logout: "Sign out", light: "☀️ Light", dark: "🌙 Dark"
+            },
+            ar: {
+                home: "الرئيسية", quran: "القرآن الكريم", exam: "الاختبارات",
+                account: "الحساب", settings: "الإعدادات", about: "من نحن",
+                contact: "اتصل بنا", terms: "شروط الاستخدام", privacy: "سياسة الخصوصية",
+                stats: "الإحصائيات", ranking: "التصنيف",
+                login: "دخول", logout: "خروج", light: "☀️ فاتح", dark: "🌙 داكن"
+            }
+        };
+        let currentUser = null;
+        let activeServerExam = null;
+        let activeServerQuestion = null;
+        let selectedServerAnswer = -1;
+        let pendingServerAnswer = null;
+        const viewTitles = {
+            home: "Bosh sahifa", quran: "Qur'on Karim", exam: "Imtihon",
+            stats: "Statistika", ranking: "Reyting", about: "Biz haqimizda",
+            settings: "Sozlamalar", account: "Shaxsiy kabinet", contact: "Aloqa",
+            policies: "Foydalanish shartlari va maxfiylik", admin: "Administrator"
+        };
+        const viewSections = {
+            home: ["homeQuranSidebar", "examSection", "settingsSection"],
+            quran: [],
+            exam: ["miniTestSection", "examSection"],
+            stats: ["resultsSection"],
+            ranking: ["rankingSection"],
+            about: ["authorSection"],
+            settings: ["settingsSection"],
+            account: ["accountSection"],
+            contact: ["contactSection"],
+            policies: ["policySection"],
+            admin: ["adminSection"]
+        };
+        const allViewSectionIds = [...new Set(Object.values(viewSections).flat())];
+        const supportedViews = new Set(Object.keys(viewSections));
+
+        function showStatus(element, message, kind = "") {
+            element.textContent = message;
+            element.className = `status-message${kind ? ` ${kind}` : ""}`;
+        }
+
+        async function apiRequest(url, options = {}) {
+            const response = await fetch(url, {
+                credentials: "same-origin",
+                ...options,
+                headers: {
+                    ...(options.body ? { "Content-Type": "application/json" } : {}),
+                    ...options.headers
+                }
+            });
+            if (response.status === 204) return null;
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "So‘rovni bajarib bo‘lmadi.");
+            return data;
+        }
+
+        function preferencesFromForm() {
+            return {
+                language: settingsLanguage.value,
+                theme: document.getElementById("settingsTheme").value,
+                examQuestionCount: Number(document.getElementById("settingsQuestionCount").value),
+                examTimeMinutes: Number(document.getElementById("settingsTime").value),
+                shuffleQuestions: document.getElementById("settingsShuffle").checked,
+                soundEnabled: document.getElementById("settingsSound").checked,
+                textScale: document.getElementById("settingsTextScale").value
+            };
+        }
+
+        function applyPreferences(preferences) {
+            const language = ["uz", "en", "ar"].includes(preferences.language) ? preferences.language : "uz";
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+            languageSelect.value = language;
+            settingsLanguage.value = language;
+            document.getElementById("settingsTheme").value = preferences.theme === "dark" ? "dark" : "light";
+            document.getElementById("settingsQuestionCount").value = preferences.examQuestionCount || 10;
+            document.getElementById("settingsTime").value = preferences.examTimeMinutes || 0;
+            document.getElementById("settingsShuffle").checked = preferences.shuffleQuestions === true;
+            document.getElementById("settingsSound").checked = preferences.soundEnabled === true;
+            document.getElementById("settingsTextScale").value = preferences.textScale || "normal";
+            document.getElementById("examQuestionCount").value = preferences.examQuestionCount || 10;
+            document.body.classList.toggle("dark", preferences.theme === "dark");
+            document.body.style.fontSize = preferences.textScale === "large"
+                ? "18px"
+                : preferences.textScale === "small" ? "14px" : "";
+            const labels = translations[language];
+            document.querySelectorAll("[data-nav-key]").forEach(button => {
+                const key = button.dataset.navKey;
+                if (key && labels[key]) button.textContent = labels[key];
+            });
+            themeButton.textContent = preferences.theme === "dark" ? labels.light : labels.dark;
+            themeButton.setAttribute("aria-pressed", String(preferences.theme === "dark"));
+            document.getElementById("authButton").textContent = currentUser ? labels.logout : labels.login;
+            document.getElementById("viewAuthButton").textContent = currentUser ? labels.logout : labels.login;
+        }
+
+        function readLocalPreferences() {
+            try {
+                return JSON.parse(localStorage.getItem(currentUserKey) || "{}");
+            } catch {
+                return {};
+            }
+        }
+
+        function setView(view, updateHistory = true) {
+            if (!supportedViews.has(view)) view = "home";
+            if (view === "admin" && (!currentUser || currentUser.role !== "admin")) view = "home";
+            document.body.dataset.view = view;
+            const isHome = view === "home";
+            document.getElementById("siteNav").hidden = false;
+            document.getElementById("homeSection").hidden = !isHome;
+            document.querySelector(".quick-links").hidden = !isHome;
+            document.getElementById("viewToolbar").hidden = isHome;
+            document.getElementById("viewTitle").textContent = viewTitles[view];
+            document.getElementById("viewAuthButton").hidden = view === "account";
+            document.querySelector("main").hidden = view === "quran";
+            document.querySelector("footer").hidden = !isHome;
+            document.getElementById("quranReaderSection").hidden = view !== "quran";
+            const activeSections = new Set(viewSections[view]);
+            allViewSectionIds.forEach(id => {
+                document.getElementById(id).hidden = !activeSections.has(id);
+            });
+            document.querySelectorAll(".nav-menu").forEach(menu => { menu.open = false; });
+            window.scrollTo(0, 0);
+            if (updateHistory) {
+                const url = new URL(window.location.href);
+                if (isHome) url.hash = "";
+                else url.hash = view;
+                window.history.pushState({ view }, "", url);
+            }
+            if (view === "stats" && currentUser) loadHistory();
+            if (view === "admin" && currentUser) loadAdminQuestions();
+            if (view === "quran") initializeQuranReader();
+        }
+
+        const quranApiBase = "https://api.alquran.cloud/v1";
+        const quranPageCache = new Map();
+        const quranEditionCatalog = new Map();
+        let quranEditionDatabasePromise = null;
+        let quranDownloadedEditions = [];
+        let quranReciters = new Map();
+        let quranReaderInitialized = false;
+        let quranActiveReaderTab = "mushaf";
+        let quranCurrentPage = 1;
+        let quranSelectedAyah = null;
+        let quranRangeStart = 1;
+        let quranRangeEnd = 1;
+        let quranCurrentAyahRepeat = 0;
+        let quranRepeatCurrentAyah = null;
+        let quranSetRepeatIndex = 0;
+        let quranRepeatTimer = null;
+        let quranSelectedImam = "asim";
+        let quranSelectedRiwaya = "hafs";
+        let quranSelectedMushaf = "image-hafs";
+        let quranPreferredReciter = "ar.alafasy";
+        const quranReaderPreferenceKey = "quran-bilimdoni-reader-preferences";
+
+        const quranImageMushafs = {
+            "image-hafs": {
+                title: "Madina mushafi",
+                imam: "asim",
+                riwaya: "hafs",
+                riwayaName: "Hafs an Osim",
+                source: "KSU Ayat",
+                baseUrl: "https://quran.ksu.edu.sa/ayat/safahat1/"
+            },
+            "image-tajweed": {
+                title: "Tajvid mushafi",
+                imam: "asim",
+                riwaya: "hafs",
+                riwayaName: "Hafs an Osim · tajvid",
+                source: "KSU Ayat",
+                baseUrl: "https://quran.ksu.edu.sa/tajweed_png/"
+            },
+            "image-warsh": {
+                title: "Mag‘rib mushafi",
+                imam: "nafi",
+                riwaya: "warsh",
+                riwayaName: "Warsh an Nofi'",
+                source: "KSU Ayat",
+                baseUrl: "https://quran.ksu.edu.sa/warsh/"
+            }
+        };
+
+        const quranQiraatImams = [
+            { id: "nafi", name: "Nofi' al-Madaniy", narrators: [{ id: "qalun", name: "Qolun an Nofi'", apiIds: [5, 8] }, { id: "warsh", name: "Warsh an Nofi'", apiIds: [2, 10, 18] }] },
+            { id: "ibn-kathir", name: "Ibn Kasir al-Makkiy", narrators: [{ id: "bazzi", name: "al-Bazzi", apiIds: [4] }, { id: "qunbul", name: "Qunbul", apiIds: [6] }] },
+            { id: "abu-amr", name: "Abu Amr al-Basriy", narrators: [{ id: "duri-abu-amr", name: "ad-Duri", apiIds: [13] }, { id: "susi", name: "as-Susi", apiIds: [7] }] },
+            { id: "ibn-amir", name: "Ibn Omir ash-Shomiy", narrators: [{ id: "hisham", name: "Hishom", apiIds: [19] }, { id: "ibn-zakwan", name: "Ibn Zakvon", apiIds: [16] }] },
+            { id: "asim", name: "Osim al-Kufiy", narrators: [{ id: "shubah", name: "Shu'ba an Osim", apiIds: [15] }, { id: "hafs", name: "Hafs an Osim", apiIds: [1] }] },
+            { id: "hamza", name: "Hamza al-Kufiy", narrators: [{ id: "khalaf-hamza", name: "Xalaf", apiIds: [3] }, { id: "khallad", name: "Xallod", apiIds: [] }] },
+            { id: "kisai", name: "Kisoi al-Kufiy", narrators: [{ id: "abul-harith", name: "Abul Horis", apiIds: [] }, { id: "duri-kisai", name: "ad-Duri", apiIds: [12] }] },
+            { id: "abu-jafar", name: "Abu Ja'far al-Madaniy", narrators: [{ id: "ibn-wardan", name: "Ibn Vardon", apiIds: [] }, { id: "ibn-jammuz", name: "Ibn Jammoz", apiIds: [20] }] },
+            { id: "yaqub", name: "Ya'qub al-Hadramiy", narrators: [{ id: "ruways", name: "Ruways", apiIds: [] }, { id: "rawh", name: "Rawh", apiIds: [] }] },
+            { id: "khalaf", name: "Xalaf al-Osher", narrators: [{ id: "ishaq", name: "Ishoq", apiIds: [] }, { id: "idris", name: "Idris", apiIds: [] }] }
+        ];
+
+        const quranVerseAudioNarrations = new Map([
+            ["ar.alafasy", 1],
+            ["ar.ibrahimaldossari", 1],
+            ["ar.yasseraldossari", 1]
+        ]);
+
+        function getSelectedQiraat() {
+            return quranQiraatImams.find(imam => imam.id === quranSelectedImam);
+        }
+
+        function renderNarratorOptions() {
+            const container = document.getElementById("readerNarratorOptions");
+            container.replaceChildren();
+            const imam = getSelectedQiraat();
+            (imam?.narrators || []).forEach(narrator => {
+                const label = document.createElement("label");
+                label.className = "reader-choice-option";
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = "readerQiraatNarrator";
+                radio.value = narrator.id;
+                radio.checked = narrator.id === quranSelectedRiwaya;
+                radio.addEventListener("change", () => {
+                    quranSelectedRiwaya = narrator.id;
+                    quranSelectedMushaf = "";
+                    quranPreferredReciter = "";
+                    renderMushafChoices();
+                    updateCompatibleReciters();
+                    saveQuranReaderPreferences();
+                    renderQuranSpread(quranCurrentPage);
+                });
+                label.append(radio, document.createTextNode(narrator.name));
+                container.append(label);
+            });
+        }
+
+        function renderMushafChoices() {
+            const container = document.getElementById("readerMushafChoices");
+            const status = document.getElementById("mushafChoiceStatus");
+            container.replaceChildren();
+            const choices = Object.entries(quranImageMushafs)
+                .filter(([, mushaf]) => mushaf.imam === quranSelectedImam && mushaf.riwaya === quranSelectedRiwaya);
+            if (!quranSelectedRiwaya) {
+                status.textContent = "Avval qiroat imomi va roviy tanlang.";
+                return;
+            }
+            if (!choices.length) {
+                status.textContent = "Bu rivoyat uchun hozircha tekshirilgan sahifa tasvirli Mushaf mavjud emas.";
+                return;
+            }
+            status.textContent = `${choices.length} ta mos, sahifa tasvirli Mushaf. Manba: KSU Ayat.`;
+            choices.forEach(([id, mushaf]) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "reader-mushaf-choice";
+                button.setAttribute("aria-pressed", String(id === quranSelectedMushaf));
+                const preview = document.createElement("img");
+                preview.src = `${mushaf.baseUrl}1.png`;
+                preview.alt = "";
+                preview.loading = "lazy";
+                const details = document.createElement("span");
+                const title = document.createElement("strong");
+                title.textContent = mushaf.title;
+                const description = document.createElement("small");
+                description.textContent = `${mushaf.riwayaName} · 604 sahifa · ${mushaf.source}`;
+                details.append(title, description);
+                const mark = document.createElement("span");
+                mark.className = "mushaf-choice-mark";
+                mark.setAttribute("aria-hidden", "true");
+                mark.textContent = id === quranSelectedMushaf ? "✓" : "›";
+                button.append(preview, details, mark);
+                button.addEventListener("click", () => {
+                    quranSelectedMushaf = id;
+                    renderMushafChoices();
+                    saveQuranReaderPreferences();
+                    renderQuranSpread(quranCurrentPage);
+                });
+                container.append(button);
+            });
+        }
+
+        function updateCompatibleReciters() {
+            const select = document.getElementById("readerReciter");
+            const selectedId = select.value;
+            const narrator = getSelectedQiraat()?.narrators.find(item => item.id === quranSelectedRiwaya);
+            const compatible = [...quranReciters.values()]
+                .filter(reciter => narrator?.apiIds.includes(reciter.rewayaId));
+            select.replaceChildren();
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = compatible.length ? "Qorini tanlang" : "Mos, tekshirilgan qori topilmadi";
+            select.append(placeholder);
+            compatible.forEach(reciter => {
+                const option = document.createElement("option");
+                option.value = reciter.identifier;
+                option.textContent = `${reciter.englishName} · ${reciter.riwayaName} · ${reciter.surahTotal}/114 sura`;
+                option.title = `${reciter.arabicName || reciter.englishName} · ${reciter.source}`;
+                select.append(option);
+            });
+            const preferred = [selectedId, quranPreferredReciter]
+                .map(id => compatible.find(reciter => reciter.identifier === id || reciter.recitationId === id)?.identifier)
+                .find(Boolean) || "";
+            select.value = preferred;
+            select.disabled = compatible.length === 0;
+            const selectedReciter = compatible.find(reciter => reciter.identifier === preferred);
+            document.getElementById("readerReciterDetails").textContent = selectedReciter
+                ? `${selectedReciter.arabicName || selectedReciter.englishName} · ${selectedReciter.englishName} · ${selectedReciter.riwayaName} · ${selectedReciter.source}`
+                : "";
+            const audioButton = document.getElementById("readerPlayPause");
+            audioButton.disabled = !preferred;
+            if (!preferred) {
+                const audio = document.getElementById("readerAudio");
+                audio.pause();
+                audio.removeAttribute("src");
+                audio.load();
+                audioButton.textContent = "▶";
+            }
+            const status = document.getElementById("reciterModeStatus");
+            status.textContent = compatible.length
+                ? `${compatible.length} mos qori yozuvi manbada ushbu roviy nomi bilan qayd etilgan.`
+                : "Bu roviy uchun mosligi tasdiqlangan audio manbasi topilmadi.";
+        }
+
+        function populateRepeatOptions(id, max) {
+            const select = document.getElementById(id);
+            const none = document.createElement("option");
+            none.value = "0";
+            none.textContent = "Takror yo‘q";
+            select.append(none);
+            for (let count = 1; count <= max; count += 1) {
+                const option = document.createElement("option");
+                option.value = String(count);
+                option.textContent = `${count} marta`;
+                select.append(option);
+            }
+            const infinite = document.createElement("option");
+            infinite.value = "infinite";
+            infinite.textContent = "Cheksiz";
+            select.append(infinite);
+        }
+
+        populateRepeatOptions("readerAyahRepeatCount", 30);
+        populateRepeatOptions("readerSetRepeatCount", 15);
+
+        function openEditionDatabase() {
+            if (!("indexedDB" in window)) {
+                return Promise.reject(new Error("Brauzeringiz katta tarjima fayllarini saqlashni qo‘llamaydi."));
+            }
+            if (!quranEditionDatabasePromise) {
+                quranEditionDatabasePromise = new Promise((resolve, reject) => {
+                    const request = indexedDB.open("quran-bilimdoni-editions", 1);
+                    request.onupgradeneeded = () => {
+                        if (!request.result.objectStoreNames.contains("editions")) {
+                            request.result.createObjectStore("editions", { keyPath: "id" });
+                        }
+                    };
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(new Error("Tarjima omborini ochib bo‘lmadi."));
+                });
+            }
+            return quranEditionDatabasePromise;
+        }
+
+        async function editionStoreRequest(mode, operation) {
+            const database = await openEditionDatabase();
+            return new Promise((resolve, reject) => {
+                const transaction = database.transaction("editions", mode);
+                const request = operation(transaction.objectStore("editions"));
+                let result;
+                request.onsuccess = () => { result = request.result; };
+                request.onerror = () => reject(request.error || new Error("Tarjima ombori so‘rovini bajarib bo‘lmadi."));
+                transaction.oncomplete = () => resolve(result);
+                transaction.onabort = () => reject(transaction.error || new Error("Tarjima ombori amali bekor qilindi."));
+                transaction.onerror = () => reject(transaction.error || new Error("Tarjima ombori amali bajarilmadi."));
+            });
+        }
+
+        async function getDownloadedEditions() {
+            return (await editionStoreRequest("readonly", store => store.getAll())) || [];
+        }
+
+        async function renderDownloadedEditions() {
+            const list = document.getElementById("downloadedEditionsList");
+            list.replaceChildren();
+            try {
+                quranDownloadedEditions = await getDownloadedEditions();
+                quranDownloadedEditions.forEach(edition => {
+                    const row = document.createElement("div");
+                    row.className = "downloaded-edition";
+                    const label = document.createElement("label");
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.checked = edition.visible !== false;
+                    checkbox.addEventListener("change", async () => {
+                        edition.visible = checkbox.checked;
+                        try {
+                            await editionStoreRequest("readwrite", store => store.put(edition));
+                            quranDownloadedEditions = await getDownloadedEditions();
+                            if (quranActiveReaderTab === "translation") renderTranslationPage(quranCurrentPage);
+                        } catch (error) {
+                            checkbox.checked = !checkbox.checked;
+                            document.getElementById("editionCatalogStatus").textContent = error.message;
+                        }
+                    });
+                    const name = document.createElement("span");
+                    name.textContent = `${edition.type === "tafsir" ? "Tafsir" : "Tarjima"} · ${edition.name} (${edition.language})`;
+                    name.title = name.textContent;
+                    label.append(checkbox, name);
+                    const remove = document.createElement("button");
+                    remove.type = "button";
+                    remove.textContent = "O‘chirish";
+                    remove.setAttribute("aria-label", `${edition.name} nashrini o‘chirish`);
+                    remove.addEventListener("click", async () => {
+                        try {
+                            await editionStoreRequest("readwrite", store => store.delete(edition.id));
+                            await renderDownloadedEditions();
+                            if (quranActiveReaderTab === "translation") renderTranslationPage(quranCurrentPage);
+                        } catch (error) {
+                            document.getElementById("editionCatalogStatus").textContent = error.message;
+                        }
+                    });
+                    row.append(label, remove);
+                    list.append(row);
+                });
+            } catch (error) {
+                document.getElementById("editionCatalogStatus").textContent = error.message;
+            }
+        }
+
+        async function loadReaderCatalogs() {
+            const catalogStatus = document.getElementById("editionCatalogStatus");
+            try {
+                const [audioEditions, translations, tafsirs] = await Promise.all([
+                    quranApi("edition?format=audio"),
+                    quranApi("edition?format=text&type=translation"),
+                    quranApi("edition?format=text&type=tafsir")
+                ]);
+                const candidates = audioEditions.filter(item =>
+                    item.language === "ar" && ["versebyverse", "surahbysurah"].includes(item.type)
+                );
+                const mappedReciters = candidates.filter(item => quranReciterNarrations.has(item.identifier));
+                const priorityDossary = candidates.filter(item => /dossari/i.test(item.identifier));
+                const verseReciters = candidates.filter(item => item.type === "versebyverse");
+                const surahReciters = candidates.filter(item => item.type === "surahbysurah");
+                const ordered = [...mappedReciters, ...priorityDossary, ...verseReciters, ...surahReciters];
+                const seenReciters = new Set();
+                const selectedReciters = [];
+                ordered.forEach(item => {
+                    const name = item.englishName.trim().toLowerCase();
+                    if (!seenReciters.has(name) && selectedReciters.length < 50) {
+                        seenReciters.add(name);
+                        selectedReciters.push(item);
+                    }
+                });
+                selectedReciters.forEach(item => {
+                    quranReciters.set(item.identifier, item);
+                });
+                updateCompatibleReciters();
+
+                [...translations, ...tafsirs].forEach(edition => quranEditionCatalog.set(edition.identifier, edition));
+                const select = document.getElementById("editionCatalog");
+                select.replaceChildren();
+                quranEditionCatalog.forEach(edition => {
+                    const option = document.createElement("option");
+                    option.value = edition.identifier;
+                    option.textContent = `${edition.type === "tafsir" ? "Tafsir" : "Tarjima"} · ${edition.englishName} · ${edition.language}`;
+                    option.dataset.search = `${edition.identifier} ${edition.englishName} ${edition.language} ${edition.name || ""}`.toLowerCase();
+                    select.append(option);
+                });
+                catalogStatus.textContent = `${translations.length} tarjima + ${tafsirs.length} tafsir = ${translations.length + tafsirs.length} mavjud manba.`;
+                await renderDownloadedEditions();
+            } catch (error) {
+                catalogStatus.textContent = error.message;
+                document.getElementById("reciterModeStatus").textContent = "Qori ro‘yxatini internetdan yuklab bo‘lmadi.";
+            }
+        }
+
+        async function downloadSelectedEditions() {
+            const button = document.getElementById("downloadEditionsButton");
+            const status = document.getElementById("editionCatalogStatus");
+            const selected = [...document.getElementById("editionCatalog").selectedOptions]
+                .map(option => quranEditionCatalog.get(option.value))
+                .filter(Boolean);
+            if (!selected.length) {
+                status.textContent = "Avval yuklab olinadigan tarjima yoki tafsirni tanlang.";
+                return;
+            }
+            button.disabled = true;
+            try {
+                for (let index = 0; index < selected.length; index += 1) {
+                    const edition = selected[index];
+                    status.textContent = `${edition.englishName} yuklanmoqda (${index + 1}/${selected.length})…`;
+                    const data = await quranApi(`quran/${encodeURIComponent(edition.identifier)}`);
+                    let globalAyahNumber = 1;
+                    const ayahs = data.surahs.flatMap(surah => surah.ayahs.map(ayah => ({
+                        number: globalAyahNumber++,
+                        numberInSurah: ayah.numberInSurah,
+                        page: ayah.page,
+                        text: ayah.text,
+                        surah: { number: surah.number, name: surah.name, englishName: surah.englishName }
+                    })));
+                    const record = {
+                        id: edition.identifier,
+                        name: edition.englishName,
+                        language: edition.language,
+                        type: edition.type,
+                        visible: true,
+                        ayahs
+                    };
+                    await editionStoreRequest("readwrite", store => store.put(record));
+                }
+                status.textContent = `${selected.length} nashr qurilmaga saqlandi.`;
+                await renderDownloadedEditions();
+                if (quranActiveReaderTab === "translation") await renderTranslationPage(quranCurrentPage);
+            } catch (error) {
+                status.textContent = `Yuklab bo‘lmadi: ${error.message}`;
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function quranApi(path) {
+            const response = await fetch(`${quranApiBase}/${path}`);
+            if (!response.ok) throw new Error(`Qur'on manbasiga ulanib bo‘lmadi (${response.status}).`);
+            const result = await response.json();
+            if (result.code !== 200 || !result.data) {
+                throw new Error(result.status || "Qur'on ma’lumotini olishda xatolik yuz berdi.");
+            }
+            return result.data;
+        }
+
+        async function getQuranPage(page, edition = "quran-uthmani") {
+            const key = `${page}:${edition}`;
+            if (!quranPageCache.has(key)) {
+                const request = quranApi(`page/${page}/${encodeURIComponent(edition)}`).catch(error => {
+                    quranPageCache.delete(key);
+                    throw error;
+                });
+                quranPageCache.set(key, request);
+            }
+            return quranPageCache.get(key);
+        }
+
+        function setReaderStatus(message, isError = false) {
+            const status = document.getElementById("readerStatus");
+            status.textContent = message;
+            status.classList.toggle("error", isError);
+        }
+
+        function saveQuranReaderPreferences() {
+            const preferences = {
+                page: quranCurrentPage,
+                reciter: document.getElementById("readerReciter").value,
+                qiraatImam: quranSelectedImam,
+                riwaya: quranSelectedRiwaya,
+                mushaf: quranSelectedMushaf,
+                audioSpeed: document.getElementById("readerAudioSpeed").value,
+                translationFontSize: document.getElementById("translationFontSize").value,
+                translationFontFamily: document.getElementById("translationFontFamily").value,
+                ayahRepeat: document.getElementById("readerAyahRepeatCount").value,
+                setRepeat: document.getElementById("readerSetRepeatCount").value,
+                repeatGap: document.getElementById("readerRepeatGap").value,
+                autoNext: document.getElementById("readerAutoNext").checked
+            };
+            localStorage.setItem(quranReaderPreferenceKey, JSON.stringify(preferences));
+        }
+
+        function renderMushafLeaf(page, leafId, textId, titleId, imageId) {
+            const leaf = document.getElementById(leafId);
+            const textBox = document.getElementById(textId);
+            const title = document.getElementById(titleId);
+            const image = document.getElementById(imageId);
+            leaf.dataset.mobileHidden = String(page !== quranCurrentPage);
+            textBox.replaceChildren();
+            image.hidden = true;
+            textBox.hidden = false;
+            leaf.classList.remove("image-mode");
+            if (page > 604) {
+                title.textContent = "Mushaf yakuni";
+                const empty = document.createElement("span");
+                empty.className = "leaf-empty";
+                empty.textContent = "Sahifa mavjud emas";
+                textBox.append(empty);
+                return Promise.resolve();
+            }
+            const imageMushaf = quranImageMushafs[quranSelectedMushaf];
+            if (!imageMushaf) {
+                title.textContent = "Rasmli Mushaf tanlanmagan";
+                const empty = document.createElement("span");
+                empty.className = "leaf-empty";
+                empty.textContent = "Avval ushbu roviy uchun mavjud Mushaf rasmini tanlang.";
+                textBox.append(empty);
+                return Promise.resolve();
+            }
+            title.textContent = `${imageMushaf.title} · ${page}`;
+            image.alt = `${imageMushaf.title}, sahifa ${page}`;
+            image.hidden = false;
+            textBox.hidden = true;
+            leaf.classList.add("image-mode");
+            const imageUrl = `${imageMushaf.baseUrl}${page}.png`;
+            if (image.src === imageUrl && image.complete) {
+                return image.naturalWidth
+                    ? Promise.resolve()
+                    : Promise.reject(new Error(`${imageMushaf.title} sahifasi ${page} yuklanmadi.`));
+            }
+            return new Promise((resolve, reject) => {
+                image.onload = () => resolve();
+                image.onerror = () => reject(new Error(`${imageMushaf.title} sahifasi ${page} yuklanmadi.`));
+                image.src = imageUrl;
+            });
+        }
+
+        async function renderQuranSpread(page = quranCurrentPage) {
+            quranCurrentPage = Math.max(1, Math.min(604, Number(page) || 1));
+            saveQuranReaderPreferences();
+            document.getElementById("readerPageNumber").value = String(quranCurrentPage);
+            document.getElementById("readerPageLabel").textContent = `${quranCurrentPage} / 604`;
+            document.getElementById("readerPrevPage").disabled = quranCurrentPage <= 1;
+            document.getElementById("readerNextPage").disabled = quranCurrentPage >= 604;
+            setReaderStatus("Sahifalar yuklanmoqda…");
+            try {
+                const firstPage = quranCurrentPage % 2 === 0 ? quranCurrentPage - 1 : quranCurrentPage;
+                await Promise.all([
+                    renderMushafLeaf(firstPage, "rightMushafLeaf", "rightPageText", "rightPageSurah", "rightPageImage"),
+                    renderMushafLeaf(firstPage + 1, "leftMushafLeaf", "leftPageText", "leftPageSurah", "leftPageImage")
+                ]);
+                setReaderStatus(`Mushaf sahifalari ${firstPage}–${Math.min(firstPage + 1, 604)}.`);
+                const currentPage = await getQuranPage(quranCurrentPage);
+                const selectedIsOnPage = currentPage.ayahs.some(ayah => ayah.number === quranSelectedAyah?.number);
+                if (!selectedIsOnPage && currentPage.ayahs[0]) selectQuranAyah(currentPage.ayahs[0], false);
+            } catch (error) {
+                setReaderStatus(error.message, true);
+                ["leftPageImage", "rightPageImage"].forEach(id => {
+                    document.getElementById(id).hidden = true;
+                });
+                ["leftMushafLeaf", "rightMushafLeaf"].forEach(id => {
+                    document.getElementById(id).classList.remove("image-mode");
+                });
+                ["leftPageText", "rightPageText"].forEach(id => {
+                    const text = document.getElementById(id);
+                    text.hidden = false;
+                    text.replaceChildren();
+                    const message = document.createElement("span");
+                    message.className = "leaf-empty";
+                    message.textContent = "Sahifa yuklanmadi. Internet aloqasini tekshiring.";
+                    text.append(message);
+                });
+            }
+        }
+
+        async function initializeQuranReader() {
+            if (!quranReaderInitialized) {
+                quranReaderInitialized = true;
+                try {
+                    let preferences = {};
+                    try {
+                        preferences = JSON.parse(localStorage.getItem(quranReaderPreferenceKey) || "{}");
+                    } catch {
+                        preferences = {};
+                    }
+                    if (Number.isInteger(preferences.page) && preferences.page >= 1 && preferences.page <= 604) {
+                        quranCurrentPage = preferences.page;
+                    }
+                    quranPreferredReciter = preferences.reciter || "ar.alafasy";
+                    const hasQiraatPreferences = quranQiraatImams.some(imam => imam.id === preferences.qiraatImam);
+                    if (hasQiraatPreferences) {
+                        quranSelectedImam = preferences.qiraatImam;
+                        const imam = getSelectedQiraat();
+                        quranSelectedRiwaya = imam.narrators.some(item => item.id === preferences.riwaya)
+                            ? preferences.riwaya
+                            : "";
+                        const preferredMushaf = quranImageMushafs[preferences.mushaf];
+                        quranSelectedMushaf = preferredMushaf &&
+                            preferredMushaf.imam === quranSelectedImam &&
+                            preferredMushaf.riwaya === quranSelectedRiwaya
+                            ? preferences.mushaf
+                            : "";
+                    } else if (preferences.edition === "image-warsh") {
+                        quranSelectedImam = "nafi";
+                        quranSelectedRiwaya = "warsh";
+                        quranSelectedMushaf = "image-warsh";
+                    } else {
+                        quranSelectedImam = "asim";
+                        quranSelectedRiwaya = "hafs";
+                        quranSelectedMushaf = "image-hafs";
+                    }
+                    document.getElementById("readerQiraatImam").value = quranSelectedImam;
+                    renderNarratorOptions();
+                    renderMushafChoices();
+                    if (["14px", "16px", "19px", "23px"].includes(preferences.translationFontSize)) {
+                        document.getElementById("translationFontSize").value = preferences.translationFontSize;
+                    }
+                    if (["0.25", "0.5", "0.6", "0.7", "0.8", "0.9", "1", "1.1", "1.2",
+                        "1.25", "1.5", "1.75", "2"].includes(preferences.audioSpeed)) {
+                        document.getElementById("readerAudioSpeed").value = preferences.audioSpeed;
+                        document.getElementById("readerAudio").playbackRate = Number(preferences.audioSpeed);
+                    }
+                    const translationFonts = [...document.getElementById("translationFontFamily").options].map(option => option.value);
+                    if (translationFonts.includes(preferences.translationFontFamily)) {
+                        document.getElementById("translationFontFamily").value = preferences.translationFontFamily;
+                    }
+                    if (["infinite", ...Array.from({ length: 31 }, (_, index) => String(index))].includes(preferences.ayahRepeat)) {
+                        document.getElementById("readerAyahRepeatCount").value = preferences.ayahRepeat;
+                    }
+                    if (["infinite", ...Array.from({ length: 16 }, (_, index) => String(index))].includes(preferences.setRepeat)) {
+                        document.getElementById("readerSetRepeatCount").value = preferences.setRepeat;
+                    }
+                    if (["0", "1", "2", "3", "5", "10"].includes(preferences.repeatGap)) {
+                        document.getElementById("readerRepeatGap").value = preferences.repeatGap;
+                    }
+                    if (typeof preferences.autoNext === "boolean") {
+                        document.getElementById("readerAutoNext").checked = preferences.autoNext;
+                    }
+                    applyTranslationTypography();
+                    const [surahs] = await Promise.all([
+                        quranApi("surah"),
+                        loadReaderCatalogs()
+                    ]);
+                    const startSurahSelect = document.getElementById("readerSurah");
+                    const endSurahSelect = document.getElementById("readerEndSurah");
+                    startSurahSelect.replaceChildren();
+                    endSurahSelect.replaceChildren();
+                    surahs.forEach(surah => {
+                        [startSurahSelect, endSurahSelect].forEach(select => {
+                            const option = document.createElement("option");
+                            option.value = String(surah.number);
+                            option.textContent = `${surah.number}. ${surah.englishName} — ${surah.numberOfAyahs} oyat`;
+                            option.dataset.ayahCount = String(surah.numberOfAyahs);
+                            select.append(option);
+                        });
+                    });
+                    startSurahSelect.value = "1";
+                    endSurahSelect.value = "1";
+                    document.getElementById("readerAyahEnd").max = String(surahs[0].numberOfAyahs);
+                } catch (error) {
+                    quranReaderInitialized = false;
+                    setReaderStatus(error.message, true);
+                    return;
+                }
+            }
+            await renderQuranSpread(quranCurrentPage);
+        }
+
+        function selectQuranAyah(ayah, updatePage = true, resetRange = true) {
+            quranSelectedAyah = ayah;
+            if (resetRange) {
+                quranRangeStart = ayah.number;
+                quranRangeEnd = ayah.number;
+                quranCurrentAyahRepeat = 0;
+                quranRepeatCurrentAyah = ayah.number;
+                quranSetRepeatIndex = 0;
+                if (quranRepeatTimer) window.clearTimeout(quranRepeatTimer);
+                const startSurah = document.getElementById("readerSurah");
+                const endSurah = document.getElementById("readerEndSurah");
+                startSurah.value = String(ayah.surah.number);
+                endSurah.value = String(ayah.surah.number);
+                document.getElementById("readerAyahStart").max = String(ayah.surah.numberOfAyahs);
+                document.getElementById("readerAyahEnd").max = String(ayah.surah.numberOfAyahs);
+                document.getElementById("readerAyahStart").value = String(ayah.numberInSurah);
+                document.getElementById("readerAyahEnd").value = String(ayah.numberInSurah);
+            }
+            if (updatePage) {
+                quranCurrentPage = ayah.page;
+                document.getElementById("readerPageNumber").value = String(ayah.page);
+                document.getElementById("readerPageLabel").textContent = `${ayah.page} / 604`;
+            }
+            if (quranActiveReaderTab === "translation") renderTranslationPage(quranCurrentPage);
+        }
+
+        async function renderTranslationPage(page = quranCurrentPage) {
+            quranCurrentPage = Math.max(1, Math.min(604, Number(page) || 1));
+            const list = document.getElementById("translationAyahList");
+            const status = document.getElementById("translationPageStatus");
+            const pageNumber = document.getElementById("translationPageLabel");
+            pageNumber.textContent = `${quranCurrentPage} / 604`;
+            document.getElementById("translationPrevPage").disabled = quranCurrentPage <= 1;
+            document.getElementById("translationNextPage").disabled = quranCurrentPage >= 604;
+            document.getElementById("readerPageNumber").value = String(quranCurrentPage);
+            list.replaceChildren();
+            status.classList.remove("error");
+            status.textContent = "Sahifa va tarjimalar yuklanmoqda…";
+            try {
+                const pageData = await getQuranPage(quranCurrentPage);
+                const visibleEditions = quranDownloadedEditions.filter(edition => edition.visible !== false);
+                const editionAyahMaps = visibleEditions.map(edition => ({
+                    edition,
+                    ayahs: new Map(edition.ayahs.map(ayah => [ayah.number, ayah]))
+                }));
+                pageData.ayahs.forEach(ayah => {
+                    const article = document.createElement("article");
+                    article.className = "translation-ayah";
+                    const title = document.createElement("h4");
+                    title.textContent = `${ayah.surah.englishName} · ${ayah.numberInSurah}-oyat`;
+                    const arabic = document.createElement("p");
+                    arabic.className = "translation-ayah-arabic";
+                    arabic.lang = "ar";
+                    arabic.dir = "rtl";
+                    arabic.textContent = ayah.text;
+                    article.append(title, arabic);
+                    editionAyahMaps.forEach(({ edition, ayahs }) => {
+                        const translated = ayahs.get(ayah.number);
+                        if (!translated) return;
+                        const translation = document.createElement("p");
+                        translation.className = "translation-edition-text";
+                        translation.dir = ["ar", "fa", "ur", "ps", "ku", "ug"].includes(edition.language) ? "rtl" : "ltr";
+                        const label = document.createElement("span");
+                        label.className = "translation-edition-label";
+                        label.textContent = `${edition.type === "tafsir" ? "Tafsir" : "Tarjima"} · ${edition.name} (${edition.language})`;
+                        translation.append(label, document.createTextNode(translated.text));
+                        article.append(translation);
+                    });
+                    list.append(article);
+                });
+                status.textContent = visibleEditions.length
+                    ? `${pageData.ayahs.length} oyat · ${visibleEditions.length} tanlangan tarjima/tafsir.`
+                    : "Tarjima va tafsirni ko‘rish uchun yuqoridan nashrlarni tanlab, yuklab oling.";
+            } catch (error) {
+                status.textContent = error.message;
+                status.classList.add("error");
+            }
+        }
+
+        async function openSelectedQuranRange() {
+            const surahNumber = Number(document.getElementById("readerSurah").value);
+            const endSurahNumber = Number(document.getElementById("readerEndSurah").value);
+            const start = Number(document.getElementById("readerAyahStart").value);
+            const end = Number(document.getElementById("readerAyahEnd").value);
+            const startCount = Number(document.getElementById("readerSurah").selectedOptions[0]?.dataset.ayahCount);
+            const endCount = Number(document.getElementById("readerEndSurah").selectedOptions[0]?.dataset.ayahCount);
+            if (!Number.isInteger(start) || !Number.isInteger(end) ||
+                start < 1 || start > startCount || end < 1 || end > endCount ||
+                endSurahNumber < surahNumber || (endSurahNumber === surahNumber && end < start)) {
+                setReaderStatus("Boshlanish va tugash sura-oyatlarini Qur'on tartibida tanlang.", true);
+                return;
+            }
+            try {
+                setReaderStatus("Tanlangan oyat ochilmoqda…");
+                const [selected, lastSelected] = await Promise.all([
+                    quranApi(`ayah/${surahNumber}:${start}/quran-uthmani`),
+                    quranApi(`ayah/${endSurahNumber}:${end}/quran-uthmani`)
+                ]);
+                if (lastSelected.number < selected.number) {
+                    setReaderStatus("Tugash joyi boshlanish joyidan oldin bo‘lishi mumkin emas.", true);
+                    return;
+                }
+                selectQuranAyah(selected);
+                quranRangeStart = selected.number;
+                quranRangeEnd = lastSelected.number;
+                quranSetRepeatIndex = 0;
+                quranCurrentAyahRepeat = 0;
+                quranRepeatCurrentAyah = selected.number;
+                document.getElementById("readerSurah").value = String(surahNumber);
+                document.getElementById("readerEndSurah").value = String(endSurahNumber);
+                document.getElementById("readerAyahStart").value = String(start);
+                document.getElementById("readerAyahEnd").value = String(end);
+                if (quranActiveReaderTab === "translation") {
+                    await renderTranslationPage(selected.page);
+                } else {
+                    await renderQuranSpread(selected.page);
+                }
+            } catch (error) {
+                setReaderStatus(error.message, true);
+            }
+        }
+
+        function playSelectedAyah() {
+            if (!quranSelectedAyah) return;
+            const audio = document.getElementById("readerAudio");
+            const reciter = document.getElementById("readerReciter").value;
+            const reciterEdition = quranReciters.get(reciter);
+            if (!reciterEdition || !quranReciterNarrations.get(reciter)?.includes(quranSelectedRiwaya)) {
+                document.getElementById("reciterModeStatus").textContent =
+                    "Tanlangan roviy uchun mosligi tasdiqlangan qori topilmadi.";
+                return;
+            }
+            const surahBySurah = reciterEdition?.type === "surahbysurah";
+            if (surahBySurah) {
+                const startSurah = document.getElementById("readerSurah");
+                const endSurah = document.getElementById("readerEndSurah");
+                const startAyah = Number(document.getElementById("readerAyahStart").value);
+                const endAyah = Number(document.getElementById("readerAyahEnd").value);
+                const endCount = Number(endSurah.selectedOptions[0]?.dataset.ayahCount);
+                const fullSurahSelected = startSurah.value === endSurah.value && startAyah === 1 && endAyah === endCount;
+                if (!fullSurahSelected) {
+                    document.getElementById("reciterModeStatus").textContent =
+                        "Bu qorining manbasi faqat to‘liq sura audio’sini beradi. Qisman oraliq uchun oyatma-oyat qori tanlang.";
+                    return;
+                }
+            }
+            const audioUrl = surahBySurah
+                ? `https://cdn.islamic.network/quran/audio-surah/128/${reciter}/${quranSelectedAyah.surah.number}.mp3`
+                : `https://cdn.islamic.network/quran/audio/128/${reciter}/${quranSelectedAyah.number}.mp3`;
+            if (surahBySurah) {
+                document.getElementById("reciterModeStatus").textContent =
+                    "To‘liq sura audio’si ijro etiladi; unda oyatma-oyat sinxronlash mavjud emas.";
+            } else {
+                document.getElementById("reciterModeStatus").textContent =
+                    "Oyatma-oyat qiroat: tanlangan oyatdan boshlanadi.";
+            }
+            if (!audio.src.endsWith(encodeURIComponent(audioUrl)) && !audio.src.endsWith(audioUrl)) audio.src = audioUrl;
+            audio.playbackRate = Number(document.getElementById("readerAudioSpeed").value);
+            audio.play().then(() => {
+                document.getElementById("readerPlayPause").textContent = "❚❚";
+            }).catch(error => {
+                setReaderStatus(`Tilovat ijro etilmadi: ${error.message}`, true);
+            });
+        }
+
+        function moveSelectedSurah(offset, autoplay = false) {
+            const currentSurah = Number(document.getElementById("readerSurah").value) ||
+                quranSelectedAyah?.surah.number || 1;
+            const nextSurah = Math.max(1, Math.min(114, currentSurah + offset));
+            const startSelect = document.getElementById("readerSurah");
+            const endSelect = document.getElementById("readerEndSurah");
+            const count = Number(startSelect.options[nextSurah - 1]?.dataset.ayahCount) || 1;
+            startSelect.value = String(nextSurah);
+            endSelect.value = String(nextSurah);
+            document.getElementById("readerAyahStart").value = "1";
+            document.getElementById("readerAyahStart").max = String(count);
+            document.getElementById("readerAyahEnd").value = String(count);
+            document.getElementById("readerAyahEnd").max = String(count);
+            quranApi(`ayah/${nextSurah}:1/quran-uthmani`).then(ayah => {
+                selectQuranAyah(ayah);
+                quranRangeStart = ayah.number;
+                quranRangeEnd = ayah.number + count - 1;
+                document.getElementById("readerAyahStart").value = "1";
+                document.getElementById("readerAyahEnd").value = String(count);
+                if (autoplay) playSelectedAyah();
+                if (quranActiveReaderTab === "translation") renderTranslationPage(ayah.page);
+                else renderQuranSpread(ayah.page);
+            }).catch(error => setReaderStatus(error.message, true));
+        }
+
+        function moveSelectedAyah(offset, autoplay = false) {
+            if (!quranSelectedAyah) return;
+            const nextNumber = Math.max(1, Math.min(6236, quranSelectedAyah.number + offset));
+            quranApi(`ayah/${nextNumber}/quran-uthmani`).then(ayah => {
+                const previousPage = quranCurrentPage;
+                selectQuranAyah(ayah, true, false);
+                if (quranRepeatCurrentAyah !== ayah.number) quranCurrentAyahRepeat = 0;
+                quranRepeatCurrentAyah = ayah.number;
+                if (ayah.page !== previousPage) renderQuranSpread(ayah.page);
+                if (autoplay) playSelectedAyah();
+            }).catch(error => setReaderStatus(error.message, true));
+        }
+
+        function playAfterRepeatGap(callback) {
+            if (quranRepeatTimer) window.clearTimeout(quranRepeatTimer);
+            const delay = Number(document.getElementById("readerRepeatGap").value) * 1000;
+            quranRepeatTimer = window.setTimeout(callback, delay);
+        }
+
+        function handleRecitationEnded() {
+            if (!quranSelectedAyah) return;
+            const ayahRepeat = document.getElementById("readerAyahRepeatCount").value;
+            const surahBySurah = quranReciters.get(document.getElementById("readerReciter").value)?.type === "surahbysurah";
+            if (surahBySurah) {
+                if (ayahRepeat !== "0" || document.getElementById("readerSetRepeatCount").value !== "0") {
+                    document.getElementById("reciterModeStatus").textContent =
+                        "Bu audio sura bo‘yicha; oyatma-oyat va oyatlar to‘plami takrori qo‘llab-quvvatlanmaydi.";
+                }
+                return;
+            }
+            if (quranRepeatCurrentAyah !== quranSelectedAyah.number) {
+                quranRepeatCurrentAyah = quranSelectedAyah.number;
+                quranCurrentAyahRepeat = 0;
+            }
+            if (ayahRepeat === "infinite" || quranCurrentAyahRepeat < Number(ayahRepeat)) {
+                quranCurrentAyahRepeat += 1;
+                playAfterRepeatGap(playSelectedAyah);
+                return;
+            }
+            quranCurrentAyahRepeat = 0;
+            if (document.getElementById("readerAutoNext").checked &&
+                quranSelectedAyah.number < quranRangeEnd) {
+                playAfterRepeatGap(() => moveSelectedAyah(1, true));
+                return;
+            }
+            const setRepeat = document.getElementById("readerSetRepeatCount").value;
+            if (!document.getElementById("readerAutoNext").checked ||
+                !(setRepeat === "infinite" || quranSetRepeatIndex < Number(setRepeat))) return;
+            quranSetRepeatIndex += 1;
+            playAfterRepeatGap(() => {
+                quranApi(`ayah/${quranRangeStart}/quran-uthmani`).then(ayah => {
+                    const previousPage = quranCurrentPage;
+                    selectQuranAyah(ayah, true, false);
+                    quranRepeatCurrentAyah = ayah.number;
+                    if (ayah.page !== previousPage) renderQuranSpread(ayah.page);
+                    playSelectedAyah();
+                }).catch(error => setReaderStatus(error.message, true));
+            });
+        }
+
+        document.querySelectorAll("[data-reader-tab]").forEach(button => {
+            button.addEventListener("click", () => {
+                const selected = button.dataset.readerTab;
+                quranActiveReaderTab = selected;
+                document.querySelectorAll("[data-reader-tab]").forEach(tab => {
+                    tab.setAttribute("aria-pressed", String(tab === button));
+                    tab.classList.toggle("primary-tab", tab === button);
+                });
+                document.getElementById("mushafReaderView").hidden = selected !== "mushaf";
+                document.getElementById("translationReaderView").hidden = selected !== "translation";
+                document.getElementById("memorizePanel").hidden = selected !== "memorize";
+                if (selected === "translation") renderTranslationPage(quranCurrentPage);
+            });
+        });
+        document.getElementById("readerPrevPage").addEventListener("click", () => renderQuranSpread(quranCurrentPage - 2));
+        document.getElementById("readerNextPage").addEventListener("click", () => renderQuranSpread(quranCurrentPage + 2));
+        document.getElementById("translationPrevPage").addEventListener("click", () => renderTranslationPage(quranCurrentPage - 1));
+        document.getElementById("translationNextPage").addEventListener("click", () => renderTranslationPage(quranCurrentPage + 1));
+        document.getElementById("readerGoButton").addEventListener("click", openSelectedQuranRange);
+        document.getElementById("readerPageNumber").addEventListener("change", event => {
+            if (quranActiveReaderTab === "translation") renderTranslationPage(event.currentTarget.value);
+            else renderQuranSpread(event.currentTarget.value);
+        });
+        document.getElementById("readerSurah").addEventListener("change", event => {
+            const count = Number(event.currentTarget.selectedOptions[0]?.dataset.ayahCount) || 1;
+            document.getElementById("readerEndSurah").value = event.currentTarget.value;
+            document.getElementById("readerAyahStart").value = "1";
+            document.getElementById("readerAyahStart").max = String(count);
+            document.getElementById("readerAyahEnd").value = String(count);
+            document.getElementById("readerAyahEnd").max = String(count);
+        });
+        document.getElementById("readerEndSurah").addEventListener("change", event => {
+            const count = Number(event.currentTarget.selectedOptions[0]?.dataset.ayahCount) || 1;
+            document.getElementById("readerAyahEnd").value = String(count);
+            document.getElementById("readerAyahEnd").max = String(count);
+        });
+        document.getElementById("readerQiraatImam").addEventListener("change", event => {
+            quranSelectedImam = event.currentTarget.value;
+            quranSelectedRiwaya = "";
+            quranSelectedMushaf = "";
+            quranPreferredReciter = "";
+            renderNarratorOptions();
+            renderMushafChoices();
+            updateCompatibleReciters();
+            saveQuranReaderPreferences();
+            renderQuranSpread(quranCurrentPage);
+        });
+        document.getElementById("readerReciter").addEventListener("change", event => {
+            quranPreferredReciter = event.currentTarget.value;
+            const audio = document.getElementById("readerAudio");
+            audio.pause();
+            audio.removeAttribute("src");
+            audio.load();
+            document.getElementById("readerPlayPause").textContent = "▶";
+            document.getElementById("readerPlayPause").disabled = !quranPreferredReciter;
+            document.getElementById("reciterModeStatus").textContent = quranPreferredReciter
+                ? "Qori tanlandi. Tilovatni boshlash uchun ijro tugmasini bosing."
+                : "Avval tanlangan rivoyatda mos qori tanlang.";
+            saveQuranReaderPreferences();
+        });
+        ["translationFontSize", "translationFontFamily"].forEach(id => {
+            document.getElementById(id).addEventListener("change", () => {
+                applyTranslationTypography();
+                saveQuranReaderPreferences();
+            });
+        });
+        document.getElementById("downloadEditionsButton").addEventListener("click", downloadSelectedEditions);
+        document.getElementById("editionSearch").addEventListener("input", event => {
+            const search = event.currentTarget.value.trim().toLowerCase();
+            document.querySelectorAll("#editionCatalog option").forEach(option => {
+                option.hidden = search !== "" && !option.dataset.search.includes(search);
+            });
+        });
+        ["readerAyahRepeatCount", "readerSetRepeatCount", "readerRepeatGap", "readerAutoNext"].forEach(id => {
+            document.getElementById(id).addEventListener("change", () => {
+                saveQuranReaderPreferences();
+            });
+        });
+        document.getElementById("readerPlayPause").addEventListener("click", () => {
+            const audio = document.getElementById("readerAudio");
+            if (audio.paused) playSelectedAyah();
+            else audio.pause();
+        });
+        document.getElementById("readerStop").addEventListener("click", () => {
+            const audio = document.getElementById("readerAudio");
+            audio.pause();
+            if (Number.isFinite(audio.duration)) audio.currentTime = 0;
+            if (quranRepeatTimer) window.clearTimeout(quranRepeatTimer);
+            quranRepeatTimer = null;
+            quranCurrentAyahRepeat = 0;
+            quranSetRepeatIndex = 0;
+        });
+        document.getElementById("readerPrevSurah").addEventListener("click", () => moveSelectedSurah(-1));
+        document.getElementById("readerNextSurah").addEventListener("click", () => moveSelectedSurah(1));
+        document.getElementById("readerPrevAyah").addEventListener("click", () => moveSelectedAyah(-1));
+        document.getElementById("readerNextAyah").addEventListener("click", () => moveSelectedAyah(1));
+        document.getElementById("readerAudioSpeed").addEventListener("change", event => {
+            document.getElementById("readerAudio").playbackRate = Number(event.currentTarget.value);
+            saveQuranReaderPreferences();
+        });
+        document.getElementById("readerVolume").addEventListener("input", event => {
+            document.getElementById("readerAudio").volume = Number(event.currentTarget.value);
+        });
+        document.getElementById("readerAudio").addEventListener("pause", () => {
+            document.getElementById("readerPlayPause").textContent = "▶";
+        });
+        document.getElementById("readerAudio").addEventListener("ended", () => {
+            handleRecitationEnded();
+        });
+        document.getElementById("saveMemorizePlan").addEventListener("change", event => {
+            const planKey = "quran-bilimdoni-memorize-plan";
+            let plans;
+            try {
+                plans = JSON.parse(localStorage.getItem(planKey) || "[]");
+                if (!Array.isArray(plans)) throw new Error("Yodlash rejasi ma’lumoti noto‘g‘ri.");
+            } catch (error) {
+                document.getElementById("memorizeStatus").textContent = error.message;
+                event.currentTarget.checked = false;
+                return;
+            }
+            const plan = {
+                surah: Number(document.getElementById("readerSurah").value),
+                endSurah: Number(document.getElementById("readerEndSurah").value),
+                start: Number(document.getElementById("readerAyahStart").value),
+                end: Number(document.getElementById("readerAyahEnd").value)
+            };
+            const isSamePlan = item =>
+                item.surah === plan.surah &&
+                (item.endSurah || item.surah) === plan.endSurah &&
+                item.start === plan.start &&
+                item.end === plan.end;
+            const updated = event.currentTarget.checked
+                ? [...plans.filter(item => !isSamePlan(item)), plan]
+                : plans.filter(item => !isSamePlan(item));
+            localStorage.setItem(planKey, JSON.stringify(updated));
+            document.getElementById("memorizeStatus").textContent = event.currentTarget.checked
+                ? "Yodlash oralig‘i ushbu qurilmaga saqlandi."
+                : "Yodlash oralig‘i rejadan olib tashlandi.";
+        });
+
+        document.querySelectorAll("[data-open-view]").forEach(button => {
+            button.addEventListener("click", event => {
+                event.preventDefault();
+                setView(button.dataset.openView);
+                if (button.dataset.readerTabTarget) {
+                    document.querySelector(`[data-reader-tab="${button.dataset.readerTabTarget}"]`).click();
+                }
+                if (button.dataset.readerAudioTarget) {
+                    document.getElementById("readerAudio").scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+            });
+        });
+        document.getElementById("backButton").addEventListener("click", () => setView("home"));
+        document.getElementById("authButton").addEventListener("click", async () => {
+            if (!currentUser) {
+                setView("account");
+                return;
+            }
+            await signOut();
+        });
+        document.getElementById("viewAuthButton").addEventListener("click", () => {
+            document.getElementById("authButton").click();
+        });
+        window.addEventListener("popstate", event => {
+            const fromState = event.state && supportedViews.has(event.state.view) ? event.state.view : null;
+            const fromHash = supportedViews.has(window.location.hash.slice(1)) ? window.location.hash.slice(1) : "home";
+            setView(fromState || fromHash, false);
+        });
+
+        document.getElementById("themeButton").addEventListener("click", () => {
+            const theme = document.body.classList.contains("dark") ? "light" : "dark";
+            const preferences = { ...preferencesFromForm(), theme };
+            applyPreferences(preferences);
+            localStorage.setItem(currentUserKey, JSON.stringify(preferences));
+        });
+
+        languageSelect.addEventListener("change", () => {
+            const preferences = { ...preferencesFromForm(), language: languageSelect.value };
+            applyPreferences(preferences);
+            localStorage.setItem(currentUserKey, JSON.stringify(preferences));
+        });
+
+        settingsLanguage.addEventListener("change", () => {
+            const preferences = { ...preferencesFromForm(), language: settingsLanguage.value };
+            applyPreferences(preferences);
+        });
+
+        document.getElementById("saveSettings").addEventListener("click", async () => {
+            const status = document.getElementById("settingsStatus");
+            const preferences = preferencesFromForm();
+            if (!Number.isInteger(preferences.examQuestionCount) || preferences.examQuestionCount < 1 ||
+                preferences.examQuestionCount > 50 || !Number.isInteger(preferences.examTimeMinutes) ||
+                preferences.examTimeMinutes < 0 || preferences.examTimeMinutes > 180) {
+                showStatus(status, "Savollar soni 1–50, vaqt esa 0–180 daqiqa bo‘lishi kerak.", "error");
+                return;
+            }
+            applyPreferences(preferences);
+            localStorage.setItem(currentUserKey, JSON.stringify(preferences));
+            if (currentUser) {
+                try {
+                    const saved = await apiRequest("/api/settings", {
+                        method: "PUT",
+                        body: JSON.stringify({ preferences })
+                    });
+                    applyPreferences(saved.preferences);
+                    localStorage.setItem(currentUserKey, JSON.stringify(saved.preferences));
+                    showStatus(status, "Sozlamalar hisobingizga saqlandi.", "success");
+                    return;
+                } catch (error) {
+                    showStatus(status, error.message, "error");
+                    return;
+                }
+            }
+            showStatus(status, "Sozlamalar ushbu qurilmada saqlandi.", "success");
+        });
+
+        function updateAccount(user) {
+            currentUser = user;
+            const signedIn = Boolean(user);
+            document.getElementById("accountSummary").hidden = !signedIn;
+            document.getElementById("authForms").hidden = signedIn;
+            if (signedIn) {
+                document.getElementById("accountName").textContent =
+                    `${user.displayName} · ${user.email}`;
+            }
+            document.getElementById("authButton").textContent =
+                translations[languageSelect.value][signedIn ? "logout" : "login"];
+            const admin = signedIn && user.role === "admin";
+            document.getElementById("adminNavButton").hidden = !admin;
+            if (!admin && document.body.dataset.view === "admin") setView("home");
+            if (signedIn) loadHistory();
+            if (admin) loadAdminQuestions();
+        }
+
+        async function signOut() {
+            try {
+                await apiRequest("/api/auth/logout", { method: "POST" });
+                updateAccount(null);
+                if (document.body.dataset.view === "admin") setView("home");
+                showStatus(document.getElementById("accountStatus"), "Hisobdan chiqdingiz.", "success");
+            } catch (error) {
+                showStatus(document.getElementById("accountStatus"), error.message, "error");
+            }
+        }
+
+        document.getElementById("logoutButton").addEventListener("click", signOut);
+
+        document.getElementById("loginForm").addEventListener("submit", async event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const fields = Object.fromEntries(new FormData(form));
+            try {
+                const data = await apiRequest("/api/auth/login", {
+                    method: "POST",
+                    body: JSON.stringify(fields)
+                });
+                updateAccount(data.user);
+                const saved = await apiRequest("/api/settings").catch(() => null);
+                if (saved?.preferences) {
+                    applyPreferences({ ...readLocalPreferences(), ...saved.preferences });
+                    localStorage.setItem(currentUserKey, JSON.stringify(saved.preferences));
+                }
+                showStatus(document.getElementById("accountStatus"), "Hisobga muvaffaqiyatli kirdingiz.", "success");
+                form.reset();
+            } catch (error) {
+                showStatus(document.getElementById("accountStatus"), error.message, "error");
+            }
+        });
+
+        document.getElementById("registerForm").addEventListener("submit", async event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const data = Object.fromEntries(new FormData(form));
+            data.acceptedTerms = form.elements.acceptedTerms.checked;
+            data.acceptedPrivacy = form.elements.acceptedPrivacy.checked;
+            try {
+                const response = await apiRequest("/api/auth/register", {
+                    method: "POST",
+                    body: JSON.stringify(data)
+                });
+                updateAccount(response.user);
+                showStatus(document.getElementById("accountStatus"), "Hisob yaratildi va tizimga kirdingiz.", "success");
+                form.reset();
+            } catch (error) {
+                showStatus(document.getElementById("accountStatus"), error.message, "error");
+            }
+        });
+
+        document.getElementById("loadHistory").addEventListener("click", loadHistory);
+
+        async function loadHistory() {
+            const list = document.getElementById("historyList");
+            const latestList = document.getElementById("latestResultsList");
+            list.replaceChildren();
+            latestList.replaceChildren();
+            try {
+                const data = await apiRequest("/api/results");
+                if (!data.results.length) {
+                    list.textContent = "Hozircha topshirilgan imtihon yo‘q.";
+                    latestList.textContent = "Hozircha natija yo‘q.";
+                    return;
+                }
+                data.results.forEach(resultItem => {
+                    const item = document.createElement("li");
+                    item.className = "result-item";
+                    const scoreText = document.createElement("strong");
+                    scoreText.textContent = `${resultItem.correctAnswers}/${resultItem.totalQuestions} · ${resultItem.percentage}%`;
+                    const timeText = document.createElement("span");
+                    timeText.textContent = `${Math.floor(resultItem.elapsedSeconds / 60)} daq. ${resultItem.elapsedSeconds % 60} soniya`;
+                    item.append(scoreText, timeText);
+                    list.append(item.cloneNode(true));
+                    if (latestList.children.length < 5) latestList.append(item);
+                });
+            } catch (error) {
+                list.textContent = error.message;
+                latestList.textContent = error.message;
+            }
+        }
+
+        document.getElementById("examScope").addEventListener("change", event => {
+            const max = event.target.value === "juz" ? 30 : event.target.value === "surah" ? 114 : 604;
+            const from = document.getElementById("rangeFrom");
+            const to = document.getElementById("rangeTo");
+            from.max = String(max);
+            to.max = String(max);
+            from.value = "1";
+            to.value = "1";
+        });
+
+        document.getElementById("startHifzExam").addEventListener("click", async () => {
+            const status = document.getElementById("examSetupStatus");
+            if (!currentUser) {
+                showStatus(status, "Hifz imtihoni va natijalarni saqlash uchun avval hisobga kiring.", "error");
+                setView("account");
+                return;
+            }
+            const body = {
+                scope: document.getElementById("examScope").value,
+                from: Number(document.getElementById("rangeFrom").value),
+                to: Number(document.getElementById("rangeTo").value),
+                examType: document.getElementById("examType").value,
+                questionCount: Number(document.getElementById("examQuestionCount").value),
+                language: languageSelect.value
+            };
+            try {
+                const data = await apiRequest("/api/exams", {
+                    method: "POST",
+                    body: JSON.stringify(body)
+                });
+                activeServerExam = { id: data.examId, index: 1, total: data.totalQuestions };
+                pendingServerAnswer = null;
+                document.getElementById("apiExamResult").textContent = "";
+                document.getElementById("activeExam").hidden = false;
+                showStatus(status, "");
+                renderServerQuestion(data.question);
+                document.getElementById("activeExam").scrollIntoView({ behavior: "smooth", block: "center" });
+            } catch (error) {
+                showStatus(status, error.message, "error");
+            }
+        });
+
+        function renderServerQuestion(question) {
+            activeServerQuestion = question;
+            selectedServerAnswer = -1;
+            document.getElementById("apiQuestionNumber").textContent =
+                `Savol ${activeServerExam.index} / ${activeServerExam.total}`;
+            document.getElementById("apiExamProgress").textContent =
+                `Imtihon: ${activeServerExam.index}/${activeServerExam.total}`;
+            document.getElementById("apiQuestionText").textContent = question.prompt;
+            document.getElementById("apiFeedback").textContent = "";
+            document.getElementById("apiFeedback").className = "feedback";
+            const button = document.getElementById("apiAnswerButton");
+            button.textContent = "Javobni tekshirish";
+            button.disabled = true;
+            const answers = document.getElementById("apiAnswers");
+            answers.replaceChildren();
+            question.options.forEach((text, index) => {
+                const option = document.createElement("button");
+                option.type = "button";
+                option.className = "answer";
+                option.setAttribute("aria-pressed", "false");
+                const letter = document.createElement("span");
+                letter.className = "letter";
+                letter.textContent = String.fromCharCode(65 + index);
+                const label = document.createElement("span");
+                label.textContent = text;
+                option.append(letter, label);
+                option.addEventListener("click", () => {
+                    if (pendingServerAnswer) return;
+                    selectedServerAnswer = index;
+                    answers.querySelectorAll(".answer").forEach(candidate => {
+                        candidate.classList.remove("selected");
+                        candidate.setAttribute("aria-pressed", "false");
+                    });
+                    option.classList.add("selected");
+                    option.setAttribute("aria-pressed", "true");
+                    button.disabled = false;
+                });
+                answers.append(option);
+            });
+        }
+
+        document.getElementById("apiAnswerButton").addEventListener("click", async event => {
+            const button = event.currentTarget;
+            const feedbackText = document.getElementById("apiFeedback");
+            const status = document.getElementById("apiExamResult");
+            if (pendingServerAnswer) {
+                if (pendingServerAnswer.result) {
+                    const summary = pendingServerAnswer.result;
+                    status.textContent = `Natija: ${summary.correctAnswers}/${summary.totalQuestions} (${summary.percentage}%). Xato javoblar: ${summary.incorrectAnswers}.`;
+                    button.disabled = true;
+                    activeServerExam = null;
+                    loadHistory();
+                    return;
+                }
+                const nextQuestion = pendingServerAnswer.nextQuestion;
+                activeServerExam.index += 1;
+                pendingServerAnswer = null;
+                renderServerQuestion(nextQuestion);
+                return;
+            }
+            if (!activeServerExam || selectedServerAnswer < 0) return;
+            button.disabled = true;
+            try {
+                const data = await apiRequest(`/api/exams/${activeServerExam.id}/answer`, {
+                    method: "POST",
+                    body: JSON.stringify({ answerIndex: selectedServerAnswer })
+                });
+                const options = document.getElementById("apiAnswers").querySelectorAll(".answer");
+                options.forEach(option => { option.disabled = true; });
+                options[data.correctIndex]?.classList.add("correct");
+                options[selectedServerAnswer]?.classList.add(data.correct ? "correct" : "wrong");
+                feedbackText.textContent = `${data.correct ? "To‘g‘ri! " : "Noto‘g‘ri. "}${data.explanation}`;
+                feedbackText.classList.add(data.correct ? "good" : "bad");
+                pendingServerAnswer = data;
+                if (data.nextQuestion) {
+                    button.textContent = "Keyingi savol";
+                } else {
+                    button.textContent = "Natijani ko‘rish";
+                }
+                button.disabled = false;
+            } catch (error) {
+                showStatus(status, error.message, "error");
+                button.disabled = false;
+            }
+        });
+
+        async function loadAuthor() {
+            const element = document.getElementById("authorDetails");
+            try {
+                const { author } = await apiRequest("/api/author");
+                element.textContent = [
+                    author.fullName,
+                    author.age ? `${author.age} yosh` : "",
+                    author.region,
+                    author.occupation,
+                    author.project
+                ].filter(Boolean).join(" · ");
+            } catch {
+                element.textContent = "Muallif ma’lumotini yuklab bo‘lmadi.";
+            }
+        }
+
+        async function loadAdminQuestions() {
+            if (!currentUser || currentUser.role !== "admin") return;
+            const list = document.getElementById("adminQuestionList");
+            list.replaceChildren();
+            try {
+                const data = await apiRequest("/api/admin/questions");
+                if (!data.questions.length) {
+                    list.textContent = "Savollar hali qo‘shilmagan.";
+                    return;
+                }
+                data.questions.forEach(question => {
+                    const item = document.createElement("li");
+                    item.className = "result-item";
+                    const label = document.createElement("span");
+                    label.textContent = `${question.isVerified ? "Tekshirilgan" : "Qoralama"} · ${question.prompt.uz}`;
+                    const remove = document.createElement("button");
+                    remove.type = "button";
+                    remove.className = "nav-button";
+                    remove.textContent = "O‘chirish";
+                    remove.addEventListener("click", async () => {
+                        if (!confirm("Savolni o‘chirasizmi?")) return;
+                        try {
+                            await apiRequest(`/api/admin/questions/${question.id}`, { method: "DELETE" });
+                            loadAdminQuestions();
+                        } catch (error) {
+                            showStatus(document.getElementById("adminStatus"), error.message, "error");
+                        }
+                    });
+                    item.append(label, remove);
+                    list.append(item);
+                });
+            } catch (error) {
+                showStatus(document.getElementById("adminStatus"), error.message, "error");
+            }
+        }
+
+        document.getElementById("loadAdminQuestions").addEventListener("click", loadAdminQuestions);
+        document.getElementById("questionForm").addEventListener("submit", async event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const fields = Object.fromEntries(new FormData(form));
+            const uz = fields.optionsUz.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+            const en = fields.optionsEn.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+            const ar = fields.optionsAr.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+            const explanations = fields.explanations.split(/\r?\n/).map(value => value.trim());
+            if (uz.length < 2 || uz.length !== en.length || uz.length !== ar.length ||
+                explanations.length !== 3 || explanations.some(value => !value)) {
+                showStatus(document.getElementById("adminStatus"), "Har bir tilda javob variantlari soni teng bo‘lsin; izohlarni uz, en, ar tartibida kiriting.", "error");
+                return;
+            }
+            const question = {
+                prompt: { uz: fields.promptUz, en: fields.promptEn, ar: fields.promptAr },
+                options: uz.map((text, index) => ({ uz: text, en: en[index], ar: ar[index] })),
+                answerIndex: Number(fields.answerNumber) - 1,
+                explanation: { uz: explanations[0], en: explanations[1], ar: explanations[2] },
+                examType: fields.examType,
+                juzNumber: Number(fields.juzNumber),
+                surahNumber: Number(fields.surahNumber),
+                pageNumber: Number(fields.pageNumber),
+                ayahNumber: Number(fields.ayahNumber),
+                sourceReference: fields.sourceReference,
+                isVerified: form.elements.isVerified.checked
+            };
+            try {
+                await apiRequest("/api/admin/questions", {
+                    method: "POST",
+                    body: JSON.stringify(question)
+                });
+                form.reset();
+                showStatus(document.getElementById("adminStatus"), "Savol saqlandi.", "success");
+                loadAdminQuestions();
+            } catch (error) {
+                showStatus(document.getElementById("adminStatus"), error.message, "error");
+            }
+        });
+
+        document.getElementById("contactForm").addEventListener("submit", event => {
+            event.preventDefault();
+            const fields = Object.fromEntries(new FormData(event.currentTarget));
+            const subject = encodeURIComponent(`Qur'on Bilimdoni: ${fields.name}`);
+            const body = encodeURIComponent(`${fields.message}\n\n${fields.name}\n${fields.email}`);
+            window.location.href = `mailto:otkirbekqori2008@gmail.com?subject=${subject}&body=${body}`;
+        });
+
+        async function initializePage() {
+            const preferences = readLocalPreferences();
+            applyPreferences(preferences);
+            const initialHash = window.location.hash.slice(1);
+            const initialView = supportedViews.has(initialHash) ? initialHash : "home";
+            window.history.replaceState({ view: initialView }, "", window.location.href);
+            setView(initialView, false);
+            await loadAuthor();
+            try {
+                const data = await apiRequest("/api/auth/me");
+                updateAccount(data.user);
+                if (!data.user) return;
+                const saved = await apiRequest("/api/settings");
+                applyPreferences({ ...preferences, ...saved.preferences });
+            } catch {
+                updateAccount(null);
+            }
+        }
+
+        initializePage();
+    </script>
+</body>
+</html>
